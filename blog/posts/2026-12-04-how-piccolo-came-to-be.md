@@ -33,6 +33,11 @@ A few weeks later, in June 2019, I started **invader**: an experimental implemen
 
 The name invader was an intentional pun on RetroArch's logo. As for piccolo and kami, well, I like Dragon Ball, that's all. And piccolo means small.
 
+![invader 0.1.0: a core directory, a game directory and a core picker, in a window titled "Obviously not the final GUI"](../img/invader-0.1.0.png)
+
+*invader 0.1.0. Obviously not the final GUI.*
+{: .caption }
+
 Most of the work happened in the spring of 2020, about 240 commits in all. By June 2020 invader could:
 
 - scan cores, peek at them, and load them with or without content
@@ -43,7 +48,19 @@ Most of the work happened in the spring of 2020, about 240 commits in all. By Ju
 - keep settings with change callbacks (vsync, windowed fullscreen, scale mode), translated through gettext
 - run **any number of cores at the same time**, each in its own window, with running the cores decoupled from drawing the GUI
 
+![invader 0.1.3: Super Mario World running, with a Core 1 panel showing the core's video output, actions, input, information and options](../img/invader-0.1.3.png)
+
+*invader 0.1.3: one core, its own panel. The plan was many of them.*
+{: .caption }
+
 That last one was my selling point: several instances of a core side by side is what a link cable or a local multiplayer setup needs, and it would have been too hard to bolt onto RetroArch.
+
+The idea came from **Gamertopia**, a concept video for "a new kind of emulator" that stuck with me. <!-- TODO andres-asm: link to the video, and when/where you saw it --> It took the games you already own and turned them into something new: one-player challenges on classic games (defeat a boss, survive for a while, each with trophies for how fast you did it), and a party mode for two to four players where each one runs their own copy of the same game in a split screen, racing for points or speedrunning whole games against each other. No setup, no tweaking controls, it just works. Every one of those players is a separate instance of the emulator, and that's exactly what invader was built to do.
+
+<video controls preload="none" poster="../img/gamertopia.jpg" aria-label="The Gamertopia concept video: one-player challenges and a four-player split-screen party mode on classic games"><source src="../img/gamertopia.mp4" type="video/mp4"></video>
+
+*The Gamertopia concept video.*
+{: .caption }
 
 What was missing: sound (the audio callbacks were stubs), hardware-rendered cores, savestates, analog sticks, keyboard and mouse, and real frame pacing (it ran one frame per UI refresh). It also had its fair share of the bugs you'd expect from a prototype.
 
@@ -76,6 +93,17 @@ It's still under heavy development.
 ## piccoletto, the companion
 
 Somewhere along the way I thought: I want the Switch experience. I want to pick up my phone or handheld and keep playing where I left off. No configuration, no copying files: just pick up and go. That's why I made **piccoletto**, piccolo's companion app. Pair it once with a 6-digit code, and the phone or handheld becomes a gamepad for piccolo, or a remote screen that plays what piccolo streams.
+
+### Streaming netplay
+
+The bigger idea behind it is older. On May 25, 2019, I recorded this concept of **streaming netplay**: RetroArch running a game and streaming it over UDP on my local network with its Start Streaming option, and a plain video player in another window picking the stream up from `udp://192.168.1.241:56400`. Classic netplay runs the game on every machine and keeps all of them in sync, which only works when every player has the same core, the same game and a fast enough device. With streaming netplay only one machine runs the game; everyone else gets the picture and the sound and sends back their input. Nothing to keep in sync, nothing to install but a player.
+
+Seven years later, that's what piccolo's REMOTE PLAY does: piccolo runs the game and streams it, you send your friends a link, and they open it in piccoletto and join as players or spectators.
+
+<video controls preload="none" poster="../img/stream-concept-2019.jpg" aria-label="RetroArch running a game in a large window, and the same game in a small video player window that receives it as a UDP stream"><source src="../img/stream-concept-2019.mp4" type="video/mp4"></video>
+
+*May 2019: RetroArch (right) streaming the game to a video player on the same network (top left).*
+{: .caption }
 
 ### No servers in the middle
 

@@ -17,7 +17,9 @@ main.blog { max-width: 760px; padding-top: 56px; padding-bottom: 72px; }
 .post h3 { font-size: 21px; margin: 32px 0 12px; }
 .post p, .post ul, .post ol, .post blockquote, .post pre, .post table { margin: 0 0 20px; }
 .post li + li { margin-top: 6px; }
-.post img { max-width: 100%; height: auto; }
+.post img, .post video { max-width: 100%; height: auto; }
+.post video { display: block; width: 100%; background: #000; }
+.post .caption { margin-top: -12px; font-size: 14px; text-align: right; color: var(--muted); }
 .post blockquote { padding: 2px 0 2px 18px; border-left: 4px solid var(--edge); color: var(--muted); }
 .post blockquote p:last-child { margin-bottom: 0; }
 .post code { background: var(--code-bg); color: #E0E6F0; padding: 1px 5px; font-size: 14px; }
