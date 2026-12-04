@@ -1,7 +1,7 @@
 /* The blog's own parts (blog/, written by tools/make-blog.py). The shared
    look (colors, fonts, sites bar, footer) is in assets/v1/site.css. */
 
-main.blog { max-width: 760px; font-size: 15px; padding-top: 56px; padding-bottom: 72px; }
+main.blog { max-width: 760px; font-size: 14px; padding-top: 56px; padding-bottom: 72px; }
 
 /* The list of posts. */
 .post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
