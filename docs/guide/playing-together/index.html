@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Written by tools/make-docs.py from docs/src/ and tools/docs-page.html:
+     change those, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playing together | piccolo&#x27;s docs</title>
+<meta name="description" content="Pair your devices, use a phone as a gamepad with piccoletto, invite friends with a remote play link, and copy files between piccolos.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A2840">
+<link rel="icon" href="../../../img/piccolo-icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/piccolo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/piccolo-icon-256.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Playing together | piccolo&#x27;s docs">
+<meta property="og:description" content="Pair your devices, use a phone as a gamepad with piccoletto, invite friends with a remote play link, and copy files between piccolos.">
+<meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
+<meta property="og:url" content="https://get-piccolo.app/docs/guide/playing-together/">
+<link rel="canonical" href="https://get-piccolo.app/docs/guide/playing-together/">
+<link rel="stylesheet" href="../../../assets/v1/site.css?v=3">
+<link rel="stylesheet" href="../../../css/docs.css?v=1">
+</head>
+<body data-site="docs">
+
+<!-- sites-header (tools/make-docs.py) -->
+<header class="sites-bar">
+  <div class="wrap sites-bar-row">
+    <a class="sites-brand" href="https://get-piccolo.app/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1A2840"/><rect x="8" y="26" width="24" height="10" fill="#E0E6F0"/><rect x="15" y="19" width="10" height="24" fill="#E0E6F0"/><circle cx="43" cy="38" r="7" fill="#FFC93C"/><circle cx="53" cy="26" r="7" fill="#E0E6F0"/></svg> piccolo</a>
+    <div class="sites-icons" style="display: flex; gap: 14px; margin-left: auto;">
+      <a class="sites-nav-icon" href="https://discord.gg/pnaGgFKh5x" aria-label="Discord" title="Discord"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+      <a class="sites-nav-icon" href="https://github.com/multitap-org/piccolo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="sites-subbar">
+    <div class="wrap">
+      <nav class="sites-nav" aria-label="piccolo's sites">
+        <a data-site="blog" href="https://get-piccolo.app/blog/">Blog</a>
+        <a data-site="play" href="https://get-piccolo.app/play/">Play</a>
+        <a data-site="docs" href="https://get-piccolo.app/docs/">Docs</a>
+        <a data-site="releases" href="https://releases.get-piccolo.app/">Downloads</a>
+        <a data-site="status" href="https://beacon.get-piccolo.app/status/">Beacon</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- /sites-header -->
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+<p class="label"><a href="../../guide/">User guide</a></p>
+<ul>
+<li><a href="../../guide/getting-started/">Getting started</a></li>
+<li><a href="../../guide/controls/">Controls</a></li>
+<li><a href="../../guide/saves/">Saves, states and rewind</a></li>
+<li><a href="../../guide/settings/">Settings</a></li>
+<li><a href="../../guide/input/">Input</a></li>
+<li><a href="../../guide/playing-together/" aria-current="page">Playing together</a></li>
+<li><a href="../../guide/web/">Playing in the browser</a></li>
+</ul>
+<p class="label"><a href="../../cores/">Cores</a></p>
+<ul>
+<li><a href="../../cores/beetle-ngp-link/">Beetle NeoPop Link</a></li>
+<li><a href="../../cores/bsnes/">bsnes</a></li>
+<li><a href="../../cores/gambatte-link/">Gambatte Link</a></li>
+<li><a href="../../cores/melondsds/">melonDS DS</a></li>
+<li><a href="../../cores/mgba-link/">mGBA Link</a></li>
+<li><a href="../../cores/mgba-test/">mGBA Link Test</a></li>
+<li><a href="../../cores/sameboy-link/">SameBoy Link</a></li>
+<li><a href="../../cores/snes9x/">Snes9x</a></li>
+</ul>
+</nav>
+<main class="docs-main">
+<article>
+<p class="label docs-crumbs"><a href="../../">Docs</a> / <a href="../">User guide</a></p>
+<h1>Playing together</h1>
+<p>piccolo can connect to your other devices and to your friends. Several people can also play on one machine, each with a controller on a port. The <a href="../input/">input page</a> explains ports.</p>
+<h2 id="turn-on-networking">Turn on networking</h2>
+<p>Open SETTINGS &gt; NETWORK.</p>
+<ul>
+<li>ENABLE NETWORKING lets paired devices connect to this piccolo. When it is off, nothing listens.</li>
+<li>DEVICE NAME is what other devices see when they look for this one.</li>
+<li>ENABLE CONNECTIONS OVER INTERNET lets your paired devices connect from outside your home network.</li>
+</ul>
+<p>Connections across the internet go through a beacon server. The beacon only introduces the two devices. The game, the picture, the sound and the controls go straight between them, encrypted. STATUS says READY when the beacon knows this piccolo. Some networks don't let the connection through, and STATUS then says so.</p>
+<h2 id="pair-a-device">Pair a device</h2>
+<p>Pairing links two of your own devices for good, so they trust each other. You pair once, and the devices stay paired until you FORGET one of them.</p>
+<p>Open TOOLS &gt; PAIR.... It has two ways to pair.</p>
+<ul>
+<li>ENTER A CODE is for the device that starts. It lists the devices found on your network. Pick one and press PAIR, and the other device shows a code. Type that code here.</li>
+<li>GENERATE A CODE is for a device that is somewhere else, such as on another network. It shows a code that you type on the other device in ENTER A CODE.</li>
+</ul>
+<p>The code works once. If nobody types it, the window gives up after 5 minutes.</p>
+<p>When the devices are paired, each one ticks what the other may use on it. These are the PERMISSIONS.</p>
+<ul>
+<li>GAMEPAD lets the other device play with its controllers.</li>
+<li>REMOTE PLAY lets it receive the game's picture and sound.</li>
+<li>FILE TRANSFER lets it copy files to and from this piccolo's folders.</li>
+<li>SETTINGS lets it change settings and load games here.</li>
+</ul>
+<p>If a pairing request arrives during a game, a card asks you instead of a window. Hold START, or Enter on a keyboard, to answer it.</p>
+<p>TOOLS &gt; DEVICES... lists your paired devices, shows which ones are online, and lets you change their permissions or forget them.</p>
+<h2 id="piccoletto">piccoletto</h2>
+<p>piccoletto is piccolo's companion app for Android. It pairs with a piccolo and does what that piccolo lets it do. The game always runs on piccolo.</p>
+<ul>
+<li>With GAMEPAD, the phone becomes a controller on one of piccolo's ports.</li>
+<li>With REMOTE PLAY, piccolo sends the game's picture and sound to the phone, and you play it there.</li>
+<li>piccoletto also shows who plays on which port and can move devices between ports.</li>
+</ul>
+<p>You can try piccoletto in the browser from <a href="https://get-piccolo.app/play/">get-piccolo.app/play/</a>.</p>
+<h2 id="invite-friends-with-remote-play">Invite friends with remote play</h2>
+<p>Remote play lets friends join the game that runs on your piccolo, without pairing. You send them a link, and they join from piccoletto.</p>
+<ol>
+<li>Turn on ENABLE CONNECTIONS OVER INTERNET in SETTINGS &gt; NETWORK.</li>
+<li>Start a game.</li>
+<li>Open the QUICK MENU's REMOTE PLAY tab and choose INVITE, or open TOOLS &gt; REMOTE PLAY....</li>
+<li>Set how many PLAYERS and SPECTATORS can join. Each player gets a free port, and spectators only watch.</li>
+<li>Press CREATE LINK. Send the link to your friends, or let them scan the QR code with a phone.</li>
+</ol>
+<p>Your guests appear in the GUESTS list. KICK removes a guest, who can come back with the link. BAN keeps a guest out until the session ends. REFRESH LINK makes a new link, and the old one stops working. STOP REMOTE PLAY ends it for everybody.</p>
+<p>Remote play ends when you change the game or the core. RELOAD keeps your guests in.</p>
+<p>Nothing is relayed between you and your guests. If both networks block a direct connection, the guest can't join, and the window lists who couldn't connect.</p>
+<h2 id="copy-files-between-piccolos">Copy files between piccolos</h2>
+<p>TOOLS &gt; FILE MANAGER... shows this piccolo's folders side by side with another piccolo's, or with another of its own folders. You can copy games, saves and states both ways. A game can be sent with its save and states, so it goes on where it was on the other piccolo.</p>
+<p>To use another piccolo, pair with it first, and give this piccolo FILE TRANSFER on it. FILE MANAGER finds the piccolos on your network, and paired ones across the internet too.</p>
+<p>FILE MANAGER only works inside piccolo's own folders and your game folders. It never shows the rest of the disk.</p>
+<p>When MIRROR FOLDER STRUCTURE is on, which is a checkbox in FILE MANAGER, a copied file goes to the same place on the other side, and the folders it needs are made.</p>
+</article>
+</main>
+</div>
+
+<!-- sites-footer (tools/make-docs.py) -->
+<footer class="sites-foot">
+  <div class="wrap sites-foot-row">
+    <p>piccolo is free software (MIT), part of the <a href="https://github.com/multitap-org">Multitap</a> project.</p>
+    <p class="sites-foot-links"><a href="https://get-piccolo.app/">Home</a> <a href="https://get-piccolo.app/play/">Play</a> <a href="https://cores.get-piccolo.app/cores/">Cores</a> <a href="https://releases.get-piccolo.app/">Downloads</a> <a href="https://beacon.get-piccolo.app/status/">Beacon</a> <a href="https://get-piccolo.app/docs/">Docs</a> <a href="https://get-piccolo.app/blog/">Blog</a> <a href="https://github.com/multitap-org/piccolo">GitHub</a> <a href="https://github.com/multitap-org/piccolo/issues">Issues</a></p>
+  </div>
+</footer>
+<!-- /sites-footer -->
+
+</body>
+</html>

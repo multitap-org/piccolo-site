@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://get-piccolo.app/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/beetle-ngp-link/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/bsnes/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/gambatte-link/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/melondsds/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/mgba-link/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/mgba-test/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/sameboy-link/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/cores/snes9x/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/controls/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/getting-started/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/input/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/playing-together/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/saves/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/settings/</loc></url>
+  <url><loc>https://get-piccolo.app/docs/guide/web/</loc></url>
   <url><loc>https://get-piccolo.app/blog/</loc></url>
   <url><loc>https://get-piccolo.app/blog/how-piccolo-came-to-be/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://get-piccolo.app/blog/hello-world/</loc><lastmod>2026-11-26</lastmod></url>

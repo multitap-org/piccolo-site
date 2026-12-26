@@ -46,7 +46,8 @@ BLOG_DESCRIPTION = "News and progress notes from piccolo, a small libretro front
 SOURCE_FOLDERS = ["posts", "img"]
 
 # Pages of this repo that aren't part of the blog, for sitemap.xml.
-# /pair/ is noindex and stays out.
+# /pair/ is noindex and stays out. The pages tools/make-docs.py wrote under
+# docs/ are added too (docs_pages), so run that script first.
 OTHER_PAGES = ["/"]
 
 MONTHS = [
@@ -244,12 +245,31 @@ def feed_xml(posts):
     return feed
 
 
-def sitemap_xml(posts):
+def docs_pages(root):
+    """The addresses of the docs' pages: every index.html under docs/ but
+    its sources, sorted so the sitemap is always the same file."""
+    docs_dir = os.path.join(root, "docs")
+    pages = []
+    if not os.path.isdir(docs_dir):
+        return pages
+    for folder, subfolders, files in os.walk(docs_dir):
+        if folder == docs_dir:
+            subfolders[:] = [name for name in subfolders if name not in ["src", "img"]]
+        if "index.html" in files:
+            relative = os.path.relpath(folder, root).replace(os.sep, "/")
+            pages.append("/" + relative + "/")
+    pages.sort()
+    return pages
+
+
+def sitemap_xml(posts, docs):
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     )
     for page in OTHER_PAGES:
+        sitemap += "  <url><loc>" + SITE_URL + page + "</loc></url>\n"
+    for page in docs:
         sitemap += "  <url><loc>" + SITE_URL + page + "</loc></url>\n"
     sitemap += "  <url><loc>" + SITE_URL + "/blog/</loc></url>\n"
     for post in posts:
@@ -284,7 +304,7 @@ def main():
                    post_page(template, header, footer, post))
     write_text(os.path.join(blog_dir, "index.html"), index_page(template, header, footer, posts))
     write_text(os.path.join(blog_dir, "feed.xml"), feed_xml(posts))
-    write_text(os.path.join(root, "sitemap.xml"), sitemap_xml(posts))
+    write_text(os.path.join(root, "sitemap.xml"), sitemap_xml(posts, docs_pages(root)))
 
     print("make-blog: %d post(s)" % len(posts))
 

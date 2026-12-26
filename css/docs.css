@@ -1,0 +1,55 @@
+/* The docs' own parts (docs/, written by tools/make-docs.py). The shared
+   look (colors, fonts, sites bar, footer) is in assets/v1/site.css. */
+
+.docs {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px;
+  padding-top: 56px; padding-bottom: 72px;
+}
+
+/* The list of sections and pages, at the left. */
+.docs-nav { font-size: 13px; position: sticky; top: 24px; align-self: start; }
+.docs-nav .label { margin: 0 0 8px; }
+.docs-nav .label a { color: inherit; text-decoration: none; }
+.docs-nav .label a:hover { color: var(--accent); }
+.docs-nav ul { list-style: none; margin: 0 0 28px; padding: 0; }
+.docs-nav li a {
+  display: block; padding: 4px 10px; color: var(--text); text-decoration: none;
+  border-left: 3px solid var(--shadow);
+}
+.docs-nav li a:hover { border-left-color: var(--accent); }
+.docs-nav a[aria-current="page"] { border-left-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+/* One page: whatever markdown can produce. */
+.docs-main { max-width: 760px; font-size: 14px; }
+.docs-main h1 { margin: 0 0 24px; }
+.docs-main h2 { font-size: 27px; margin: 40px 0 16px; text-shadow: none; }
+.docs-main h3 { font-size: 20px; margin: 32px 0 12px; }
+.docs-main p, .docs-main ul, .docs-main ol, .docs-main blockquote, .docs-main pre, .docs-main table { margin: 0 0 20px; }
+.docs-main li + li { margin-top: 6px; }
+.docs-main img { max-width: 100%; height: auto; }
+.docs-main blockquote { padding: 2px 0 2px 18px; border-left: 4px solid var(--edge); color: var(--muted); }
+.docs-main blockquote p:last-child { margin-bottom: 0; }
+.docs-main code { background: var(--code-bg); color: #E0E6F0; padding: 1px 5px; font-size: 13px; }
+.docs-main pre { overflow-x: auto; background: var(--code-bg); padding: 12px 14px; }
+.docs-main pre code { background: none; padding: 0; }
+.docs-main hr { border: 0; border-top: 2px solid var(--shadow); margin: 36px 0; }
+.docs-main table { border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
+.docs-main th, .docs-main td { padding: 8px 14px; text-align: left; border-bottom: 1px solid var(--shadow); vertical-align: top; }
+.docs-main th { color: var(--muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.docs-crumbs { margin: 0 0 6px; }
+.docs-crumbs a { color: inherit; text-decoration: none; }
+.docs-crumbs a:hover { color: var(--accent); }
+
+/* The front page: one card per section. */
+.docs-sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 32px; }
+.docs-sections .card { background: var(--card); }
+.docs-sections .card h2 { font-size: 22px; margin: 0 0 10px; }
+.docs-sections .card h2 a { color: var(--text); text-decoration: none; }
+.docs-sections .card h2 a:hover { color: var(--accent); }
+.docs-sections .card p { margin: 0; color: var(--muted); }
+
+@media (max-width: 800px) {
+  .docs { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 32px; padding-bottom: 56px; }
+  .docs-nav { position: static; display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .docs-nav ul { margin-bottom: 20px; }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Written by tools/make-docs.py from docs/src/ and tools/docs-page.html:
+     change those, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambatte Link | piccolo&#x27;s docs</title>
+<meta name="description" content="Gambatte Link is Gambatte with the Game Boy link cable and the Game Boy Color&#x27;s infrared port carried over the frontend&#x27;s link bus.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A2840">
+<link rel="icon" href="../../../img/piccolo-icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/piccolo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/piccolo-icon-256.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gambatte Link | piccolo&#x27;s docs">
+<meta property="og:description" content="Gambatte Link is Gambatte with the Game Boy link cable and the Game Boy Color&#x27;s infrared port carried over the frontend&#x27;s link bus.">
+<meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
+<meta property="og:url" content="https://get-piccolo.app/docs/cores/gambatte-link/">
+<link rel="canonical" href="https://get-piccolo.app/docs/cores/gambatte-link/">
+<link rel="stylesheet" href="../../../assets/v1/site.css?v=3">
+<link rel="stylesheet" href="../../../css/docs.css?v=1">
+</head>
+<body data-site="docs">
+
+<!-- sites-header (tools/make-docs.py) -->
+<header class="sites-bar">
+  <div class="wrap sites-bar-row">
+    <a class="sites-brand" href="https://get-piccolo.app/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1A2840"/><rect x="8" y="26" width="24" height="10" fill="#E0E6F0"/><rect x="15" y="19" width="10" height="24" fill="#E0E6F0"/><circle cx="43" cy="38" r="7" fill="#FFC93C"/><circle cx="53" cy="26" r="7" fill="#E0E6F0"/></svg> piccolo</a>
+    <div class="sites-icons" style="display: flex; gap: 14px; margin-left: auto;">
+      <a class="sites-nav-icon" href="https://discord.gg/pnaGgFKh5x" aria-label="Discord" title="Discord"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+      <a class="sites-nav-icon" href="https://github.com/multitap-org/piccolo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="sites-subbar">
+    <div class="wrap">
+      <nav class="sites-nav" aria-label="piccolo's sites">
+        <a data-site="blog" href="https://get-piccolo.app/blog/">Blog</a>
+        <a data-site="play" href="https://get-piccolo.app/play/">Play</a>
+        <a data-site="docs" href="https://get-piccolo.app/docs/">Docs</a>
+        <a data-site="releases" href="https://releases.get-piccolo.app/">Downloads</a>
+        <a data-site="status" href="https://beacon.get-piccolo.app/status/">Beacon</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- /sites-header -->
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+<p class="label"><a href="../../guide/">User guide</a></p>
+<ul>
+<li><a href="../../guide/getting-started/">Getting started</a></li>
+<li><a href="../../guide/controls/">Controls</a></li>
+<li><a href="../../guide/saves/">Saves, states and rewind</a></li>
+<li><a href="../../guide/settings/">Settings</a></li>
+<li><a href="../../guide/input/">Input</a></li>
+<li><a href="../../guide/playing-together/">Playing together</a></li>
+<li><a href="../../guide/web/">Playing in the browser</a></li>
+</ul>
+<p class="label"><a href="../../cores/">Cores</a></p>
+<ul>
+<li><a href="../../cores/beetle-ngp-link/">Beetle NeoPop Link</a></li>
+<li><a href="../../cores/bsnes/">bsnes</a></li>
+<li><a href="../../cores/gambatte-link/" aria-current="page">Gambatte Link</a></li>
+<li><a href="../../cores/melondsds/">melonDS DS</a></li>
+<li><a href="../../cores/mgba-link/">mGBA Link</a></li>
+<li><a href="../../cores/mgba-test/">mGBA Link Test</a></li>
+<li><a href="../../cores/sameboy-link/">SameBoy Link</a></li>
+<li><a href="../../cores/snes9x/">Snes9x</a></li>
+</ul>
+</nav>
+<main class="docs-main">
+<article>
+<p class="label docs-crumbs"><a href="../../">Docs</a> / <a href="../">Cores</a></p>
+<h1>Gambatte Link</h1>
+<p>Gambatte Link is a separate core built from Gambatte, the Game Boy and Game Boy Color emulator. It adds the link cable and the Game Boy Color's infrared port, so two consoles in piccolo can play together as if a cable joined them. piccolo builds it from <a href="https://github.com/libretro/gambatte-libretro">libretro/gambatte-libretro</a> at commit <code>b14881d</code>, the same pin as the plain Gambatte core. The core is licensed under GPL-2.0. It is experimental and still a work in progress, so piccolo hides it until you tick EXPERIMENTAL in TOOLS &gt; CORE MANAGER.</p>
+<p>The link uses the experimental link interface from RetroArch pull request #20167, which is still a draft upstream. Patches 01 to 30 are libretro/gambatte-libretro pull request #292 by Davey Hughes, with commits by Ryan McClelland, one patch per commit and rebased onto our pin unchanged. Patches 31 to 36 are Multitap's own. If a frontend does not offer the link interface, the core behaves like Gambatte.</p>
+<h2 id="changes-from-upstream">Changes from upstream</h2>
+<h3 id="the-real-time-clock-follows-the-frontends-calendar">The real-time clock follows the frontend's calendar</h3>
+<p>Cartridges with a clock, such as the MBC3 and HuC3 ones, used to read the host's clock directly. Now the core can take the date from the frontend and advance it by emulated time, and it keeps it in save states. When the frontend holds its clock fixed, as in netplay and input replays, both peers and every replay see the same in-game time. A clock set earlier than the cartridge's saved time no longer makes the core hang for minutes. The <code>.rtc</code> battery files keep their format, and without the interface nothing changes.</p>
+<p>The patches are <code>01-pr292-libretro-add-the-calendar-time-interface-to-libretro.patch</code> through <code>04-pr292-libretro-drive-the-RTC-from-the-frontend-s-calendar-.patch</code>.</p>
+<h3 id="save-states-that-match-byte-for-byte">Save states that match byte for byte</h3>
+<p>Upstream Gambatte could save two different states from the same machine, because some fields were left with leftover memory and a few values were rebuilt on load instead of saved. These patches clear those fields and save what was missing, such as the frame's blit event, the blank-LCD flag and channel 1's frequency after a sweep. Two machines in the same state now save the same bytes, which linked play and rollback netplay need. States saved by older builds and by network builds still load. A state saved for another machine or another game is refused, and the core checks a state whole before it loads anything from it.</p>
+<p>The patches are <code>05-pr292-fix-state-save-the-same-bytes-for-every-cartridge-an.patch</code> through <code>13-pr292-libretro-accept-a-longer-state-from-a-network-build.patch</code>.</p>
+<h3 id="serial-port-fixes">Serial port fixes</h3>
+<p>The serial port now learns where the machine's clock stands at every step, so a link can place each transfer at the right moment. The incoming byte is now shifted in bit by bit. Before, a game that polled the port during a transfer received only 0x00 or 0xFF, whatever the other side sent. The build also passes <code>-fno-gnu-unique</code> to GCC, so two copies of the core loaded in one process do not share hidden symbols.</p>
+<p>The patches are <code>14-pr292-build-pass-fno-gnu-unique-to-GCC.patch</code>, <code>15-pr292-serial-tell-a-SerialIO-where-the-machine-s-clock-sta.patch</code>, <code>16-pr292-serial-shift-the-incoming-byte-in-bit-by-bit.patch</code> and <code>19-pr292-serial-put-updateSerial-s-first-statement-back-on-it.patch</code>.</p>
+<h3 id="the-link-cable-over-the-link-bus">The link cable over the link bus</h3>
+<p>The Game Boy link cable becomes a port on the frontend's link bus, with the protocol <code>gb-sio</code> that the pull request defines. While the cable is attached, every frame covers a fixed span of emulated time, and the picture shown is the last one finished, so no frame is shown twice. The cable acts on incoming data only by the machine's own clock, so a loaded state behaves the same as a run without a load. While the cable is in use it keeps a short horizon, which lets Pokémon's Cable Club get past "PLEASE WAIT!". The two drivers share one base for their port bookkeeping.</p>
+<p>The patches are <code>20-pr292-libretro-add-the-link-interface-to-libretro.h.patch</code>, <code>21-pr292-libretro-carry-the-Game-Boy-link-cable-over-the-fron.patch</code>, <code>24-pr292-libretro-share-the-link-drivers-port-bookkeeping.patch</code>, <code>25-pr292-libretro-time-the-link-cable-by-the-machine-s-clock-.patch</code>, <code>29-pr292-libretro-keep-the-cable-s-short-horizon-while-it-is-.patch</code> and <code>30-pr292-libretro-give-the-link-interface-its-port-list-and-w.patch</code>.</p>
+<h3 id="the-game-boy-colors-infrared-port">The Game Boy Color's infrared port</h3>
+<p>Upstream treats the infrared port as a plain register. These patches give it a far end, so a Game Boy Color can flash its LED at another one over the link bus with the protocol <code>gbc-ir</code>. The port is offered only on a Game Boy Color. Its latency is short while it is in use, which lets the high score exchange in Pokémon Pinball and the trades in Super Mario Bros. Deluxe complete.</p>
+<p>The patches are <code>17-pr292-feat-memory-give-the-Game-Boy-Color-s-infrared-port-.patch</code>, <code>18-pr292-memory-give-infrared_io.h-the-GPLv2-license-header.patch</code>, <code>22-pr292-libretro-carry-the-infrared-port-over-the-frontend-s.patch</code> and <code>23-pr292-libretro-shorten-the-infrared-port-s-latency-while-i.patch</code>.</p>
+<h3 id="save-states-while-linked">Save states while linked</h3>
+<p>While a link port is attached, a save state also holds the link's clock, each port's pending data, the sound resampler and both pictures. A machine continued from such a state gives the same picture and sound as the one that saved it. A state loaded after a cable was pulled or plugged in follows the bus as it is now. A linked state also loads in a core with no port attached, and the core then goes on unlinked.</p>
+<p>The patches are <code>26-pr292-libretro-save-the-link-pictures-and-audio-in-states-.patch</code>, <code>27-pr292-libretro-leave-nothing-of-the-old-session-in-a-link-.patch</code> and <code>28-pr292-libretro-load-a-linked-state-with-no-port-attached.patch</code>.</p>
+<h3 id="one-verdict-per-transfer">One verdict per transfer</h3>
+<p>Before this change both consoles decided on their own whether a transfer took place, and they could disagree, which left one console a byte ahead for good. Now the console that drives the clock decides once and sends its verdict with a running count of transfers, and the other console follows it. If the counts drift apart, the core logs "Link cable: desync at transfer N". A console that is on the cable with its serial port off now reads as 0x00, and only a missing console reads as 0xFF, as on real hardware. The queue of incoming messages grows from 16 to 128 entries, so a fast Game Boy Color transfer at the start of a session no longer drops one. The format matches mGBA Link and SameBoy Link, so the three cores share a cable.</p>
+<p>The patches are <code>31-multitap-link-verdict.patch</code>, <code>32-multitap-link-idle-peer.patch</code> and <code>34-multitap-link-inbox.patch</code>.</p>
+<h3 id="fitting-into-piccolo">Fitting into piccolo</h3>
+<p>The Game Link core options are removed and the cable is always attached, so piccolo decides what the cable reaches. The network link modes are not offered. The core reports its own name, Gambatte Link, so you can tell it from Gambatte in the core list. When a game tries to talk over the cable and nobody is on it, the core tells piccolo, which can then offer to start another console.</p>
+<p>The patches are <code>33-multitap-no-link-options.patch</code>, <code>35-multitap-link-name.patch</code> and <code>36-multitap-link-wanted.patch</code>.</p>
+<h2 id="source">Source</h2>
+<p>The patches are in <a href="https://github.com/multitap-org/cores/tree/main/cores/gambatte-link">multitap-org/cores</a>.</p>
+</article>
+</main>
+</div>
+
+<!-- sites-footer (tools/make-docs.py) -->
+<footer class="sites-foot">
+  <div class="wrap sites-foot-row">
+    <p>piccolo is free software (MIT), part of the <a href="https://github.com/multitap-org">Multitap</a> project.</p>
+    <p class="sites-foot-links"><a href="https://get-piccolo.app/">Home</a> <a href="https://get-piccolo.app/play/">Play</a> <a href="https://cores.get-piccolo.app/cores/">Cores</a> <a href="https://releases.get-piccolo.app/">Downloads</a> <a href="https://beacon.get-piccolo.app/status/">Beacon</a> <a href="https://get-piccolo.app/docs/">Docs</a> <a href="https://get-piccolo.app/blog/">Blog</a> <a href="https://github.com/multitap-org/piccolo">GitHub</a> <a href="https://github.com/multitap-org/piccolo/issues">Issues</a></p>
+  </div>
+</footer>
+<!-- /sites-footer -->
+
+</body>
+</html>

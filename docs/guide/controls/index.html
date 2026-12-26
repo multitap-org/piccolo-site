@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- Written by tools/make-docs.py from docs/src/ and tools/docs-page.html:
+     change those, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls | piccolo&#x27;s docs</title>
+<meta name="description" content="Move around the menus with a gamepad, a keyboard or touch, open the QUICK MENU and use the hotkeys.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A2840">
+<link rel="icon" href="../../../img/piccolo-icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/piccolo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/piccolo-icon-256.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Controls | piccolo&#x27;s docs">
+<meta property="og:description" content="Move around the menus with a gamepad, a keyboard or touch, open the QUICK MENU and use the hotkeys.">
+<meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
+<meta property="og:url" content="https://get-piccolo.app/docs/guide/controls/">
+<link rel="canonical" href="https://get-piccolo.app/docs/guide/controls/">
+<link rel="stylesheet" href="../../../assets/v1/site.css?v=3">
+<link rel="stylesheet" href="../../../css/docs.css?v=1">
+</head>
+<body data-site="docs">
+
+<!-- sites-header (tools/make-docs.py) -->
+<header class="sites-bar">
+  <div class="wrap sites-bar-row">
+    <a class="sites-brand" href="https://get-piccolo.app/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1A2840"/><rect x="8" y="26" width="24" height="10" fill="#E0E6F0"/><rect x="15" y="19" width="10" height="24" fill="#E0E6F0"/><circle cx="43" cy="38" r="7" fill="#FFC93C"/><circle cx="53" cy="26" r="7" fill="#E0E6F0"/></svg> piccolo</a>
+    <div class="sites-icons" style="display: flex; gap: 14px; margin-left: auto;">
+      <a class="sites-nav-icon" href="https://discord.gg/pnaGgFKh5x" aria-label="Discord" title="Discord"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+      <a class="sites-nav-icon" href="https://github.com/multitap-org/piccolo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="sites-subbar">
+    <div class="wrap">
+      <nav class="sites-nav" aria-label="piccolo's sites">
+        <a data-site="blog" href="https://get-piccolo.app/blog/">Blog</a>
+        <a data-site="play" href="https://get-piccolo.app/play/">Play</a>
+        <a data-site="docs" href="https://get-piccolo.app/docs/">Docs</a>
+        <a data-site="releases" href="https://releases.get-piccolo.app/">Downloads</a>
+        <a data-site="status" href="https://beacon.get-piccolo.app/status/">Beacon</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- /sites-header -->
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+<p class="label"><a href="../../guide/">User guide</a></p>
+<ul>
+<li><a href="../../guide/getting-started/">Getting started</a></li>
+<li><a href="../../guide/controls/" aria-current="page">Controls</a></li>
+<li><a href="../../guide/saves/">Saves, states and rewind</a></li>
+<li><a href="../../guide/settings/">Settings</a></li>
+<li><a href="../../guide/input/">Input</a></li>
+<li><a href="../../guide/playing-together/">Playing together</a></li>
+<li><a href="../../guide/web/">Playing in the browser</a></li>
+</ul>
+<p class="label"><a href="../../cores/">Cores</a></p>
+<ul>
+<li><a href="../../cores/beetle-ngp-link/">Beetle NeoPop Link</a></li>
+<li><a href="../../cores/bsnes/">bsnes</a></li>
+<li><a href="../../cores/gambatte-link/">Gambatte Link</a></li>
+<li><a href="../../cores/melondsds/">melonDS DS</a></li>
+<li><a href="../../cores/mgba-link/">mGBA Link</a></li>
+<li><a href="../../cores/mgba-test/">mGBA Link Test</a></li>
+<li><a href="../../cores/sameboy-link/">SameBoy Link</a></li>
+<li><a href="../../cores/snes9x/">Snes9x</a></li>
+</ul>
+</nav>
+<main class="docs-main">
+<article>
+<p class="label docs-crumbs"><a href="../../">Docs</a> / <a href="../">User guide</a></p>
+<h1>Controls</h1>
+<p>piccolo works the same way with a gamepad, a keyboard, a mouse or touch. Every menu and window can be used with any of them.</p>
+<h2 id="in-the-menus">In the menus</h2>
+<p>The menus use four actions besides the directions. They are ACCEPT, CANCEL, ALTERNATE and RESET.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Gamepad</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move</td>
+<td>D-pad</td>
+<td>Arrow keys</td>
+</tr>
+<tr>
+<td>ACCEPT</td>
+<td>Bottom face button</td>
+<td>Enter</td>
+</tr>
+<tr>
+<td>CANCEL, to go back</td>
+<td>Right face button</td>
+<td>Escape</td>
+</tr>
+<tr>
+<td>ALTERNATE</td>
+<td>Left face button</td>
+<td>F10</td>
+</tr>
+<tr>
+<td>RESET</td>
+<td>Top face button</td>
+<td>Tab</td>
+</tr>
+<tr>
+<td>Previous or next page</td>
+<td>L or R</td>
+<td>Page Up or Page Down</td>
+</tr>
+</tbody>
+</table>
+<p>The face buttons are named by their place on the pad. In RetroPad terms the bottom one is B, the right one is A, the left one is Y and the top one is X. piccolo always shows your own pad's labels, so a PlayStation pad shows ✕ ○ □ △.</p>
+<p>A line at the bottom of menus and windows says what each button does right now. This is the BUTTON GUIDE, and it names the real buttons of the controller you hold.</p>
+<p>A few more rules hold everywhere.</p>
+<ul>
+<li>A tap of CANCEL goes back one step. It closes an open list, goes up a page, or closes the window on top.</li>
+<li>Holding CANCEL closes everything and goes back to the game.</li>
+<li>A tap of RESET puts the selected setting back to its value below. Holding it resets every setting on the page.</li>
+<li>On the desktop, ALTERNATE opens the menu bar.</li>
+<li>Some buttons act only when held, so nothing happens by mistake. RELOAD and CLOSE GAME work like that. A ring next to the button fills while you hold it.</li>
+</ul>
+<p>With a mouse, click as in any program. With touch, the first tap selects an item and the second one acts on it.</p>
+<h2 id="the-menu-key">The menu key</h2>
+<p>One key opens the menus during a game and goes back to the game from them.</p>
+<ul>
+<li>On a keyboard, it is Escape or F1.</li>
+<li>On a gamepad, hold SELECT and press the left face button or START.</li>
+<li>On a touch screen, tap ☰ over the game.</li>
+</ul>
+<p>With a game running, the menu key opens the QUICK MENU. Without a game, it opens the main menu. Pressed in any menu, the same key resumes the game.</p>
+<h2 id="the-quick-menu">The QUICK MENU</h2>
+<p>The QUICK MENU has what you need for the game that runs. It has these tabs.</p>
+<ul>
+<li>GAME has RESUME, QUICK SAVE, QUICK LOAD, SCREENSHOT, RESET, RELOAD and CLOSE GAME. Under WIDGETS it opens PORT MANAGER, SCREEN MANAGER and the GAME DVR. MAIN MENU at the end takes you to the rest of piccolo.</li>
+<li>SAVE STATES has the save slots with their pictures. The <a href="../saves/">saves page</a> explains them.</li>
+<li>REMOTE PLAY makes a link that lets friends join this game. The <a href="../playing-together/">playing together page</a> explains it.</li>
+<li>CONTROLS shows who plays on which port and opens REMAP.</li>
+<li>PICTURE has the filter, the scaling and the shaders for this core or this game.</li>
+<li>CORE SETTINGS has the running core's own options.</li>
+</ul>
+<p>RESET is the console's reset button. RELOAD starts the core and the game again, as if the console were switched off and on.</p>
+<p>When SETTINGS &gt; GENERAL &gt; PAUSE WHILE THE MENU IS OPEN is on, the game pauses while the QUICK MENU is open.</p>
+<h2 id="hotkeys">Hotkeys</h2>
+<p>Hotkeys work during a game. On a keyboard, most of them work with one key. On a gamepad, you hold SELECT, which is HOTKEY ENABLE, and press the other button.</p>
+<table>
+<thead>
+<tr>
+<th>Hotkey</th>
+<th>Keyboard</th>
+<th>Gamepad, with SELECT held</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MENU</td>
+<td>Escape or F1</td>
+<td>Left face button or START</td>
+</tr>
+<tr>
+<td>SAVE STATE</td>
+<td>F2</td>
+<td>R</td>
+</tr>
+<tr>
+<td>LOAD STATE</td>
+<td>F4</td>
+<td>L</td>
+</tr>
+<tr>
+<td>FAST FORWARD</td>
+<td>Space</td>
+<td>R2</td>
+</tr>
+<tr>
+<td>REWIND, while held</td>
+<td>Backspace</td>
+<td>none</td>
+</tr>
+<tr>
+<td>DEVICES, which opens PORT MANAGER</td>
+<td>F3</td>
+<td>Top face button</td>
+</tr>
+<tr>
+<td>PAUSE</td>
+<td>Shift + Enter</td>
+<td>none</td>
+</tr>
+<tr>
+<td>SCREENSHOT</td>
+<td>F8</td>
+<td>none</td>
+</tr>
+<tr>
+<td>STATISTICS</td>
+<td>F6</td>
+<td>none</td>
+</tr>
+<tr>
+<td>SCREEN MANAGER</td>
+<td>F7</td>
+<td>none</td>
+</tr>
+<tr>
+<td>VOLUME UP and VOLUME DOWN</td>
+<td>+ and -</td>
+<td>none</td>
+</tr>
+<tr>
+<td>ZOOM OUT and ZOOM IN</td>
+<td>[ and ]</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>F11 or Alt + Enter switches full screen on the desktop.</p>
+<p>You can change every hotkey, and bind the ones without a default, in the HOTKEYS tab of SETTINGS &gt; INPUT. The GAME DVR has no default key, so bind one there if you want it.</p>
+<p>A game that uses the whole keyboard may need the keys that piccolo takes for hotkeys. Press Scroll Lock to turn on GAME FOCUS, which sends every key to the game. Press it again to get the hotkeys back.</p>
+<p>A gamepad can use HOTKEY ENABLE in three ways. You pick one for each controller with HOTKEY MODE, in the HOTKEYS tab of SETTINGS &gt; INPUT. HOLD works while SELECT is held. ONE HOTKEY lets you double tap SELECT and then press one hotkey. STAYS ON turns hotkeys on with a double tap and off with another.</p>
+<h2 id="touch">Touch</h2>
+<p>On a phone or a tablet, a touch gamepad shows over the game. It hides while a real gamepad plays, and it comes back when you touch the screen. The <a href="../input/">input page</a> explains how to change it.</p>
+<p>The buttons next to the game show or hide the touch controls, show the statistics and open the QUICK MENU with ☰.</p>
+</article>
+</main>
+</div>
+
+<!-- sites-footer (tools/make-docs.py) -->
+<footer class="sites-foot">
+  <div class="wrap sites-foot-row">
+    <p>piccolo is free software (MIT), part of the <a href="https://github.com/multitap-org">Multitap</a> project.</p>
+    <p class="sites-foot-links"><a href="https://get-piccolo.app/">Home</a> <a href="https://get-piccolo.app/play/">Play</a> <a href="https://cores.get-piccolo.app/cores/">Cores</a> <a href="https://releases.get-piccolo.app/">Downloads</a> <a href="https://beacon.get-piccolo.app/status/">Beacon</a> <a href="https://get-piccolo.app/docs/">Docs</a> <a href="https://get-piccolo.app/blog/">Blog</a> <a href="https://github.com/multitap-org/piccolo">GitHub</a> <a href="https://github.com/multitap-org/piccolo/issues">Issues</a></p>
+  </div>
+</footer>
+<!-- /sites-footer -->
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Written by tools/make-docs.py from docs/src/ and tools/docs-page.html:
+     change those, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | piccolo&#x27;s docs</title>
+<meta name="description" content="Install piccolo, download a core and start your first game.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A2840">
+<link rel="icon" href="../../../img/piccolo-icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/piccolo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/piccolo-icon-256.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Getting started | piccolo&#x27;s docs">
+<meta property="og:description" content="Install piccolo, download a core and start your first game.">
+<meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
+<meta property="og:url" content="https://get-piccolo.app/docs/guide/getting-started/">
+<link rel="canonical" href="https://get-piccolo.app/docs/guide/getting-started/">
+<link rel="stylesheet" href="../../../assets/v1/site.css?v=3">
+<link rel="stylesheet" href="../../../css/docs.css?v=1">
+</head>
+<body data-site="docs">
+
+<!-- sites-header (tools/make-docs.py) -->
+<header class="sites-bar">
+  <div class="wrap sites-bar-row">
+    <a class="sites-brand" href="https://get-piccolo.app/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1A2840"/><rect x="8" y="26" width="24" height="10" fill="#E0E6F0"/><rect x="15" y="19" width="10" height="24" fill="#E0E6F0"/><circle cx="43" cy="38" r="7" fill="#FFC93C"/><circle cx="53" cy="26" r="7" fill="#E0E6F0"/></svg> piccolo</a>
+    <div class="sites-icons" style="display: flex; gap: 14px; margin-left: auto;">
+      <a class="sites-nav-icon" href="https://discord.gg/pnaGgFKh5x" aria-label="Discord" title="Discord"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+      <a class="sites-nav-icon" href="https://github.com/multitap-org/piccolo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="sites-subbar">
+    <div class="wrap">
+      <nav class="sites-nav" aria-label="piccolo's sites">
+        <a data-site="blog" href="https://get-piccolo.app/blog/">Blog</a>
+        <a data-site="play" href="https://get-piccolo.app/play/">Play</a>
+        <a data-site="docs" href="https://get-piccolo.app/docs/">Docs</a>
+        <a data-site="releases" href="https://releases.get-piccolo.app/">Downloads</a>
+        <a data-site="status" href="https://beacon.get-piccolo.app/status/">Beacon</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- /sites-header -->
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+<p class="label"><a href="../../guide/">User guide</a></p>
+<ul>
+<li><a href="../../guide/getting-started/" aria-current="page">Getting started</a></li>
+<li><a href="../../guide/controls/">Controls</a></li>
+<li><a href="../../guide/saves/">Saves, states and rewind</a></li>
+<li><a href="../../guide/settings/">Settings</a></li>
+<li><a href="../../guide/input/">Input</a></li>
+<li><a href="../../guide/playing-together/">Playing together</a></li>
+<li><a href="../../guide/web/">Playing in the browser</a></li>
+</ul>
+<p class="label"><a href="../../cores/">Cores</a></p>
+<ul>
+<li><a href="../../cores/beetle-ngp-link/">Beetle NeoPop Link</a></li>
+<li><a href="../../cores/bsnes/">bsnes</a></li>
+<li><a href="../../cores/gambatte-link/">Gambatte Link</a></li>
+<li><a href="../../cores/melondsds/">melonDS DS</a></li>
+<li><a href="../../cores/mgba-link/">mGBA Link</a></li>
+<li><a href="../../cores/mgba-test/">mGBA Link Test</a></li>
+<li><a href="../../cores/sameboy-link/">SameBoy Link</a></li>
+<li><a href="../../cores/snes9x/">Snes9x</a></li>
+</ul>
+</nav>
+<main class="docs-main">
+<article>
+<p class="label docs-crumbs"><a href="../../">Docs</a> / <a href="../">User guide</a></p>
+<h1>Getting started</h1>
+<h2 id="install-piccolo">Install piccolo</h2>
+<p>Download piccolo from <a href="https://releases.get-piccolo.app/">releases.get-piccolo.app</a>. Each platform has its own download.</p>
+<ul>
+<li>On Linux, piccolo comes as a Flatpak.</li>
+<li>On Windows, piccolo comes as a zip file. Unzip it anywhere and run <code>piccolo.exe</code>. It keeps everything in its own folder, next to <code>piccolo.exe</code>.</li>
+<li>On Android, piccolo comes as an APK for Android 9 and newer. A legacy APK is there for older devices that run Android 5 or newer.</li>
+</ul>
+<p>If you only want to try piccolo, you can play in the browser at <a href="https://get-piccolo.app/play/">get-piccolo.app/play/</a>. The <a href="../web/">browser page</a> explains how it differs.</p>
+<h2 id="the-first-start">The first start</h2>
+<p>piccolo opens on an empty screen with the menu bar at the top. The menus are ☰, GAME, SETTINGS, TOOLS and MISC. The ☰ menu lists your recent games once you have played some.</p>
+<p>On a phone, piccolo opens on HOME instead. HOME shows your recent games and a LOAD GAME button.</p>
+<p>piccolo starts in English or Spanish, following your system. You can change it in SETTINGS &gt; GENERAL &gt; LANGUAGE.</p>
+<h2 id="get-a-core">Get a core</h2>
+<p>A core is the emulator for one system or a few. piccolo needs at least one core before it can load a game.</p>
+<ol>
+<li>Open TOOLS &gt; CORE MANAGER.</li>
+<li>Press REFRESH if the list is empty, so piccolo downloads the list of cores.</li>
+<li>Pick a core in the list. The SYSTEMS column says which systems each core runs.</li>
+<li>Press INSTALL.</li>
+</ol>
+<p>The list also shows which cores are installed and which have an update. UPDATE ALL updates every installed core at once, and REMOVE deletes a core.</p>
+<p>The downloads are checked against a signed list. Cores whose license isn't free software are hidden at first. Turn on SHOW NON-FREE CORES in the window if you want to see them. Older versions of some cores and experimental cores have their own switches too.</p>
+<p>On Linux and Windows, you can also copy libretro cores you already have into the <code>cores</code> folder in piccolo's folder. On Android, cores come only from CORE MANAGER.</p>
+<p>Some cores need BIOS files from the console they emulate. Put those files in the <code>system</code> folder in piccolo's folder.</p>
+<h2 id="add-your-game-folders">Add your game folders</h2>
+<p>You can tell piccolo where your games are, so LOAD GAME offers those folders as a place to start.</p>
+<ol>
+<li>Open SETTINGS &gt; GENERAL.</li>
+<li>Open the FOLDERS section.</li>
+<li>Press + ADD GAME FOLDER and choose a folder.</li>
+</ol>
+<p>You can add several game folders. Removing one from the list deletes nothing on your disk.</p>
+<h2 id="start-a-game">Start a game</h2>
+<ol>
+<li>Open GAME &gt; LOAD GAME....</li>
+<li>Pick the CORE first.</li>
+<li>Pick the FOLDER. The list shows only the files that core can load.</li>
+<li>Pick a game and press LOAD.</li>
+</ol>
+<p>Games inside zip and 7z archives work too. When you pick an archive, LOAD GAME says what LOAD will do with it. It may load the whole archive, start the one game inside, or open the archive as a folder. SHOW ALL FILES lists every file, also the ones the core doesn't load.</p>
+<p>The game starts at once. To go back to the menus, press the menu key, which is Escape or F1 on a keyboard. The <a href="../controls/">controls page</a> has the keys and buttons for a gamepad and for touch.</p>
+<p>To start the same game again later, pick it in the ☰ menu on the desktop or in RECENT GAMES on a phone.</p>
+<h2 id="where-piccolo-keeps-your-files">Where piccolo keeps your files</h2>
+<p>piccolo keeps everything in one folder, so moving it to another machine means moving that folder. On Windows it is the folder with <code>piccolo.exe</code>. On Android it is the <code>piccolo</code> folder in the device's storage. On Linux it is <code>~/.local/share/piccolo/</code>, and the Flatpak keeps it in <code>~/.var/app/site.multitap.piccolo/data/piccolo/</code>.</p>
+<p>Inside it you find these folders.</p>
+<ul>
+<li><code>cores</code> holds the cores on Linux and Windows.</li>
+<li><code>system</code> holds BIOS files and other files that cores ask for.</li>
+<li><code>saves</code> holds the games' own save files.</li>
+<li><code>states</code> holds save states.</li>
+<li><code>screenshots</code> holds screenshots.</li>
+<li><code>settings</code> holds piccolo's settings.</li>
+</ul>
+<p>You can move these folders somewhere else in SETTINGS &gt; GENERAL &gt; FOLDERS.</p>
+</article>
+</main>
+</div>
+
+<!-- sites-footer (tools/make-docs.py) -->
+<footer class="sites-foot">
+  <div class="wrap sites-foot-row">
+    <p>piccolo is free software (MIT), part of the <a href="https://github.com/multitap-org">Multitap</a> project.</p>
+    <p class="sites-foot-links"><a href="https://get-piccolo.app/">Home</a> <a href="https://get-piccolo.app/play/">Play</a> <a href="https://cores.get-piccolo.app/cores/">Cores</a> <a href="https://releases.get-piccolo.app/">Downloads</a> <a href="https://beacon.get-piccolo.app/status/">Beacon</a> <a href="https://get-piccolo.app/docs/">Docs</a> <a href="https://get-piccolo.app/blog/">Blog</a> <a href="https://github.com/multitap-org/piccolo">GitHub</a> <a href="https://github.com/multitap-org/piccolo/issues">Issues</a></p>
+  </div>
+</footer>
+<!-- /sites-footer -->
+
+</body>
+</html>

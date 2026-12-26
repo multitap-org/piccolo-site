@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Written by tools/make-docs.py from docs/src/ and tools/docs-page.html:
+     change those, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saves, states and rewind | piccolo&#x27;s docs</title>
+<meta name="description" content="How piccolo keeps your progress, how save states work, and how to go back in time with rewind and the GAME DVR.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A2840">
+<link rel="icon" href="../../../img/piccolo-icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/piccolo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/piccolo-icon-256.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Saves, states and rewind | piccolo&#x27;s docs">
+<meta property="og:description" content="How piccolo keeps your progress, how save states work, and how to go back in time with rewind and the GAME DVR.">
+<meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
+<meta property="og:url" content="https://get-piccolo.app/docs/guide/saves/">
+<link rel="canonical" href="https://get-piccolo.app/docs/guide/saves/">
+<link rel="stylesheet" href="../../../assets/v1/site.css?v=3">
+<link rel="stylesheet" href="../../../css/docs.css?v=1">
+</head>
+<body data-site="docs">
+
+<!-- sites-header (tools/make-docs.py) -->
+<header class="sites-bar">
+  <div class="wrap sites-bar-row">
+    <a class="sites-brand" href="https://get-piccolo.app/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1A2840"/><rect x="8" y="26" width="24" height="10" fill="#E0E6F0"/><rect x="15" y="19" width="10" height="24" fill="#E0E6F0"/><circle cx="43" cy="38" r="7" fill="#FFC93C"/><circle cx="53" cy="26" r="7" fill="#E0E6F0"/></svg> piccolo</a>
+    <div class="sites-icons" style="display: flex; gap: 14px; margin-left: auto;">
+      <a class="sites-nav-icon" href="https://discord.gg/pnaGgFKh5x" aria-label="Discord" title="Discord"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+      <a class="sites-nav-icon" href="https://github.com/multitap-org/piccolo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="sites-subbar">
+    <div class="wrap">
+      <nav class="sites-nav" aria-label="piccolo's sites">
+        <a data-site="blog" href="https://get-piccolo.app/blog/">Blog</a>
+        <a data-site="play" href="https://get-piccolo.app/play/">Play</a>
+        <a data-site="docs" href="https://get-piccolo.app/docs/">Docs</a>
+        <a data-site="releases" href="https://releases.get-piccolo.app/">Downloads</a>
+        <a data-site="status" href="https://beacon.get-piccolo.app/status/">Beacon</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- /sites-header -->
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+<p class="label"><a href="../../guide/">User guide</a></p>
+<ul>
+<li><a href="../../guide/getting-started/">Getting started</a></li>
+<li><a href="../../guide/controls/">Controls</a></li>
+<li><a href="../../guide/saves/" aria-current="page">Saves, states and rewind</a></li>
+<li><a href="../../guide/settings/">Settings</a></li>
+<li><a href="../../guide/input/">Input</a></li>
+<li><a href="../../guide/playing-together/">Playing together</a></li>
+<li><a href="../../guide/web/">Playing in the browser</a></li>
+</ul>
+<p class="label"><a href="../../cores/">Cores</a></p>
+<ul>
+<li><a href="../../cores/beetle-ngp-link/">Beetle NeoPop Link</a></li>
+<li><a href="../../cores/bsnes/">bsnes</a></li>
+<li><a href="../../cores/gambatte-link/">Gambatte Link</a></li>
+<li><a href="../../cores/melondsds/">melonDS DS</a></li>
+<li><a href="../../cores/mgba-link/">mGBA Link</a></li>
+<li><a href="../../cores/mgba-test/">mGBA Link Test</a></li>
+<li><a href="../../cores/sameboy-link/">SameBoy Link</a></li>
+<li><a href="../../cores/snes9x/">Snes9x</a></li>
+</ul>
+</nav>
+<main class="docs-main">
+<article>
+<p class="label docs-crumbs"><a href="../../">Docs</a> / <a href="../">User guide</a></p>
+<h1>Saves, states and rewind</h1>
+<h2 id="the-games-own-saves">The game's own saves</h2>
+<p>A game that saves on its cartridge or memory card saves the same way in piccolo. piccolo writes those save files by itself, into the <code>saves</code> folder. You don't need to do anything for them.</p>
+<h2 id="save-states">Save states</h2>
+<p>A save state keeps the whole game at one moment, so you can come back to that exact moment later. Not every core can save states.</p>
+<p>The QUICK MENU's SAVE STATES tab has nine slots and the QUICK SLOT. Each slot shows a picture of the game when it was saved.</p>
+<ul>
+<li>Pick a slot, then press SAVE to save into it or LOAD to load it.</li>
+<li>Saving over a slot that already holds a state needs a hold, so you don't overwrite one by mistake.</li>
+<li>UNDO SAVE puts back the slot you saved last, as it was before that save.</li>
+<li>UNDO LOAD puts the game back as it was before the last load.</li>
+</ul>
+<p>QUICK SAVE and QUICK LOAD use the QUICK SLOT. You find them in the QUICK MENU's GAME tab and in the GAME menu. The SAVE STATE and LOAD STATE hotkeys save and load at once without opening a menu. The <a href="../controls/">controls page</a> lists their keys.</p>
+<h2 id="resume-where-you-left-off">Resume where you left off</h2>
+<p>When SETTINGS &gt; GENERAL &gt; SAVE STATE ON EXIT is on, closing a game saves where you are. The next time you start that game, it continues from there. This setting is on by default.</p>
+<ul>
+<li>On the desktop, open the ☰ menu and choose SHOW RECENTS. The RECENT GAMES window shows your last game with RESUME and RESTART, and your other recent games below.</li>
+<li>On a phone, HOME shows your last game with RESUME and RESTART.</li>
+</ul>
+<p>RESTART starts the game from the beginning. Your in-game saves are kept either way.</p>
+<p>If the game's own save is newer than the point you would resume from, piccolo warns you first. Resuming then usually overwrites that newer in-game save.</p>
+<h2 id="rewind">Rewind</h2>
+<p>Hold the REWIND hotkey to play the game backwards. On a keyboard it is Backspace. Gamepads have no default button for it, so you bind one in the HOTKEYS tab of SETTINGS &gt; INPUT.</p>
+<p>The rewind settings are in SETTINGS &gt; GENERAL, in the SAVING section. REWIND MODE says how the recent past is kept. LENGTH says how many minutes back you can go, and MEMORY says how much memory rewind may use. AUTO measures the core and picks a mode for it.</p>
+<h2 id="the-game-dvr">The GAME DVR</h2>
+<p>The GAME DVR shows the recent past as a strip of pictures, so you can look back and pick a moment. Open it from the QUICK MENU's GAME tab, from TOOLS &gt; GAME DVR..., or with its hotkey if you bind one.</p>
+<ul>
+<li>Move along the strip and play forward or backwards from any point.</li>
+<li>WATCH REPLAY plays back what happened.</li>
+<li>FORK FROM HERE goes on playing from the moment you picked.</li>
+<li>RESUME GAME goes back to the game where you left it.</li>
+</ul>
+<p>After a fork, the part you left behind is kept as PREVIOUS until the game closes. SWITCH TO PREVIOUS shows it again, so you can go back to it if the new try went worse.</p>
+<p>FORK FROM HERE and RESUME GAME need a hold, so you don't pick them by mistake.</p>
+<h2 id="fast-forward">Fast forward</h2>
+<p>The FAST FORWARD hotkey runs the game faster. On a keyboard it is Space. On a gamepad, hold SELECT and press R2.</p>
+</article>
+</main>
+</div>
+
+<!-- sites-footer (tools/make-docs.py) -->
+<footer class="sites-foot">
+  <div class="wrap sites-foot-row">
+    <p>piccolo is free software (MIT), part of the <a href="https://github.com/multitap-org">Multitap</a> project.</p>
+    <p class="sites-foot-links"><a href="https://get-piccolo.app/">Home</a> <a href="https://get-piccolo.app/play/">Play</a> <a href="https://cores.get-piccolo.app/cores/">Cores</a> <a href="https://releases.get-piccolo.app/">Downloads</a> <a href="https://beacon.get-piccolo.app/status/">Beacon</a> <a href="https://get-piccolo.app/docs/">Docs</a> <a href="https://get-piccolo.app/blog/">Blog</a> <a href="https://github.com/multitap-org/piccolo">GitHub</a> <a href="https://github.com/multitap-org/piccolo/issues">Issues</a></p>
+  </div>
+</footer>
+<!-- /sites-footer -->
+
+</body>
+</html>

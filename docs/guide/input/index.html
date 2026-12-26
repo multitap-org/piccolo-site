@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Written by tools/make-docs.py from docs/src/ and tools/docs-page.html:
+     change those, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input | piccolo&#x27;s docs</title>
+<meta name="description" content="Connect controllers, join ports, map a new controller, and remap buttons with turbo, combos and macros.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A2840">
+<link rel="icon" href="../../../img/piccolo-icon-small.svg" type="image/svg+xml">
+<link rel="icon" href="../../../img/piccolo-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../img/piccolo-icon-256.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Input | piccolo&#x27;s docs">
+<meta property="og:description" content="Connect controllers, join ports, map a new controller, and remap buttons with turbo, combos and macros.">
+<meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
+<meta property="og:url" content="https://get-piccolo.app/docs/guide/input/">
+<link rel="canonical" href="https://get-piccolo.app/docs/guide/input/">
+<link rel="stylesheet" href="../../../assets/v1/site.css?v=3">
+<link rel="stylesheet" href="../../../css/docs.css?v=1">
+</head>
+<body data-site="docs">
+
+<!-- sites-header (tools/make-docs.py) -->
+<header class="sites-bar">
+  <div class="wrap sites-bar-row">
+    <a class="sites-brand" href="https://get-piccolo.app/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#1A2840"/><rect x="8" y="26" width="24" height="10" fill="#E0E6F0"/><rect x="15" y="19" width="10" height="24" fill="#E0E6F0"/><circle cx="43" cy="38" r="7" fill="#FFC93C"/><circle cx="53" cy="26" r="7" fill="#E0E6F0"/></svg> piccolo</a>
+    <div class="sites-icons" style="display: flex; gap: 14px; margin-left: auto;">
+      <a class="sites-nav-icon" href="https://discord.gg/pnaGgFKh5x" aria-label="Discord" title="Discord"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/></svg></a>
+      <a class="sites-nav-icon" href="https://github.com/multitap-org/piccolo" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="sites-subbar">
+    <div class="wrap">
+      <nav class="sites-nav" aria-label="piccolo's sites">
+        <a data-site="blog" href="https://get-piccolo.app/blog/">Blog</a>
+        <a data-site="play" href="https://get-piccolo.app/play/">Play</a>
+        <a data-site="docs" href="https://get-piccolo.app/docs/">Docs</a>
+        <a data-site="releases" href="https://releases.get-piccolo.app/">Downloads</a>
+        <a data-site="status" href="https://beacon.get-piccolo.app/status/">Beacon</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- /sites-header -->
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+<p class="label"><a href="../../guide/">User guide</a></p>
+<ul>
+<li><a href="../../guide/getting-started/">Getting started</a></li>
+<li><a href="../../guide/controls/">Controls</a></li>
+<li><a href="../../guide/saves/">Saves, states and rewind</a></li>
+<li><a href="../../guide/settings/">Settings</a></li>
+<li><a href="../../guide/input/" aria-current="page">Input</a></li>
+<li><a href="../../guide/playing-together/">Playing together</a></li>
+<li><a href="../../guide/web/">Playing in the browser</a></li>
+</ul>
+<p class="label"><a href="../../cores/">Cores</a></p>
+<ul>
+<li><a href="../../cores/beetle-ngp-link/">Beetle NeoPop Link</a></li>
+<li><a href="../../cores/bsnes/">bsnes</a></li>
+<li><a href="../../cores/gambatte-link/">Gambatte Link</a></li>
+<li><a href="../../cores/melondsds/">melonDS DS</a></li>
+<li><a href="../../cores/mgba-link/">mGBA Link</a></li>
+<li><a href="../../cores/mgba-test/">mGBA Link Test</a></li>
+<li><a href="../../cores/sameboy-link/">SameBoy Link</a></li>
+<li><a href="../../cores/snes9x/">Snes9x</a></li>
+</ul>
+</nav>
+<main class="docs-main">
+<article>
+<p class="label docs-crumbs"><a href="../../">Docs</a> / <a href="../">User guide</a></p>
+<h1>Input</h1>
+<h2 id="controllers-and-ports">Controllers and ports</h2>
+<p>A port is a controller socket on the emulated console. piccolo can have any number of controllers on any number of ports.</p>
+<p>A gamepad does nothing in the game until you press START on it. Then it joins the first free port. The keyboard starts on port 1. With GAMEPAD 1 AND KEYBOARD SHARE PORT 1 on in SETTINGS &gt; INPUT, the first gamepad that presses START joins port 1 together with the keyboard.</p>
+<p>PORT MANAGER shows who plays on which port, and you can move controllers between ports there. Open it from the QUICK MENU's GAME tab or with the DEVICES hotkey, which is F3 on a keyboard. On a gamepad, hold SELECT and press the top face button.</p>
+<p>The QUICK MENU's CONTROLS tab also shows each port. Its CORE DEVICE says what the core emulates on that port, such as a joypad, a mouse or a multitap.</p>
+<p>When the last controller playing disconnects, the game pauses. You can turn this off with SETTINGS &gt; GENERAL &gt; PAUSE WHEN CONTROLLERS DISCONNECT.</p>
+<h2 id="a-new-controller">A new controller</h2>
+<p>piccolo knows most gamepads already. When it doesn't know one, NEW CONTROLLER DETECTED offers to map it with MAP CONTROLLER. The wizard has four steps.</p>
+<ol>
+<li>CONTROLLER TYPE asks which kind of pad it is, so piccolo can show the right labels.</li>
+<li>CONTROLLER BUTTONS lights up each button in turn. Hold the one that lights up until the ring closes.</li>
+<li>USER INTERFACE asks which button you want for each menu control.</li>
+<li>EXTRA BUTTONS asks about a HOME button, paddles and other extra buttons.</li>
+</ol>
+<p>SUMMARY shows what you mapped. FINISH saves it, RESTART starts over and CANCEL leaves the controller as it was. If a button doesn't exist on your pad, wait and the wizard skips it.</p>
+<p>You can run MAP CONTROLLER again later from the DEVICES tab of SETTINGS &gt; INPUT.</p>
+<h2 id="remapping-for-a-game">Remapping for a game</h2>
+<p>Remapping changes which of your buttons presses which button of the emulated controller. A remap belongs to one core, and a game can have its own copy.</p>
+<p>To open the remapper, hold START on your controller in PORT MANAGER, or press REMAP in the QUICK MENU's CONTROLS tab. On a keyboard, hold F9. When a new controller joins a game, a card may also offer to remap it.</p>
+<p>The remapper has these parts.</p>
+<ul>
+<li>REMAP ALL asks for each button of the core's controller in turn. Press the button you want for each one.</li>
+<li>EDIT MAPPING shows every button, so you can change one at a time.</li>
+<li>COMBO CREATOR makes a combo, which presses several buttons with one input.</li>
+<li>MACRO CREATOR makes a macro, which plays a sequence of buttons with one input. You can type the steps, or press RECORD and play the sequence on your controller.</li>
+</ul>
+<p>SCOPE says whose remap you are editing. CORE applies to every game on the core, and GAME to the running game only. A game remap starts as a copy of the core's. DEFAULT ALL puts every button back as it was.</p>
+<p>Combos and macros are kept per core, so every game on that core can use them.</p>
+<h2 id="turbo">Turbo</h2>
+<p>Turbo presses a button again and again while you hold it. In the remapper's TURBO part, you can give a button its own turbo input. You can also bind a TURBO BUTTON. Hold the TURBO BUTTON and press another button to turn that button's turbo on or off until the game closes. Double tap it to make the turbo faster, and triple tap it to make it slower.</p>
+<h2 id="mouse-pointer-and-lightgun">Mouse, pointer and lightgun</h2>
+<p>Some games use a mouse, a touch pointer or a lightgun. Each port has one cursor for all of them. A mouse moves it, and a gamepad can move it with the right stick, with R2 as the click or trigger. The remapper's MOUSE and LIGHTGUN parts change these buttons.</p>
+<h2 id="the-keyboard">The keyboard</h2>
+<p>The keyboard plays on port 1 by default. The arrow keys are the D-pad, Enter is START and Right Shift is SELECT. Z, X, A and S are the face buttons, and Q, W, E and R are the shoulder buttons.</p>
+<p>Two people can play on one keyboard. SPLIT adds another player with its own keys and its own START.</p>
+<h2 id="the-touch-gamepad">The touch gamepad</h2>
+<p>On a touch screen, a gamepad is drawn over the game. You change it in the OVERLAY tab of SETTINGS &gt; INPUT, under ON-SCREEN GAMEPAD.</p>
+<ul>
+<li>SHOW turns it on, off or AUTO. AUTO shows it on a touch screen and hides it while a real gamepad plays.</li>
+<li>STYLE picks which controller it looks like. AUTO uses the game's own controller, such as a NES pad with only B and A.</li>
+<li>EDIT LAYOUT lets you move and resize its buttons. Upright and sideways have their own layouts. You can also add buttons that play a combo, a macro, a turbo or an action such as a screenshot.</li>
+<li>The opacity settings say how solid the buttons, their edges and their labels are.</li>
+<li>VIBRATE ON PRESS gives a short buzz for each press on phones with a vibrator.</li>
+</ul>
+<p>The touch gamepad joins a port with its own START, like any controller.</p>
+</article>
+</main>
+</div>
+
+<!-- sites-footer (tools/make-docs.py) -->
+<footer class="sites-foot">
+  <div class="wrap sites-foot-row">
+    <p>piccolo is free software (MIT), part of the <a href="https://github.com/multitap-org">Multitap</a> project.</p>
+    <p class="sites-foot-links"><a href="https://get-piccolo.app/">Home</a> <a href="https://get-piccolo.app/play/">Play</a> <a href="https://cores.get-piccolo.app/cores/">Cores</a> <a href="https://releases.get-piccolo.app/">Downloads</a> <a href="https://beacon.get-piccolo.app/status/">Beacon</a> <a href="https://get-piccolo.app/docs/">Docs</a> <a href="https://get-piccolo.app/blog/">Blog</a> <a href="https://github.com/multitap-org/piccolo">GitHub</a> <a href="https://github.com/multitap-org/piccolo/issues">Issues</a></p>
+  </div>
+</footer>
+<!-- /sites-footer -->
+
+</body>
+</html>
