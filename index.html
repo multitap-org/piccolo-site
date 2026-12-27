@@ -107,7 +107,7 @@
   var showcase = document.querySelector(".showcase");
   var iframe = frame.querySelector("iframe");
   open.addEventListener("click", function () {
-    if (!iframe.src) iframe.src = "play/sameboy/?game=../../games/tobutobugirl.gb";
+    if (!iframe.src) iframe.src = "play/sameboy/?game=/games/tobutobugirl.gb";
     document.querySelectorAll(".showcase video").forEach(function (clip) { clip.pause(); });
     showcase.hidden = true;
     frame.hidden = false;
