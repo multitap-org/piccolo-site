@@ -73,10 +73,18 @@
       <a class="btn" href="play/">Play in the browser</a>
     </div>
     <div class="showcase">
+      <div class="show-desk">
+        <div class="show-tabs" role="tablist" aria-label="A few features">
+          <button role="tab" aria-selected="true" data-shot="1">Play</button>
+          <button role="tab" aria-selected="false" data-shot="2">Game DVR</button>
+        </div>
       <figure class="shot-frame">
-        <div class="shot wide"><video src="https://tube.get-piccolo.app/v/V6A5o2T6oiZpKWhPgz6qii.mp4" poster="https://tube.get-piccolo.app/t/V6A5o2T6oiZpKWhPgz6qii" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on the desktop, playing a game"></video></div>
-        <figcaption>piccolo - playing a game on desktop</figcaption>
+        <div class="shot wide" data-shot="1"><video src="https://tube.get-piccolo.app/v/V6A5o2T6oiZpKWhPgz6qii.mp4" poster="https://tube.get-piccolo.app/t/V6A5o2T6oiZpKWhPgz6qii" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on the desktop, playing a game"></video></div>
+        <div class="shot wide" data-shot="2" hidden><video src="https://tube.get-piccolo.app/v/cmaYPgZozEhNmNreu2LHvM.mp4" poster="https://tube.get-piccolo.app/t/cmaYPgZozEhNmNreu2LHvM" controls muted loop playsinline preload="none" aria-label="The GAME DVR in piccolo on the desktop"></video></div>
+        <figcaption data-shot="1">piccolo - playing a game on desktop</figcaption>
+        <figcaption data-shot="2" hidden>Look back over the last minutes and split into a new timeline at any moment.</figcaption>
       </figure>
+      </div>
       <figure class="show-phone">
         <div class="shot tall"><video src="https://tube.get-piccolo.app/v/NNKboRGCDPLVj9SPXjgYpE.mp4" poster="https://tube.get-piccolo.app/t/NNKboRGCDPLVj9SPXjgYpE" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on a phone, playing a game"></video></div>
         <figcaption>The same piccolo on a phone.</figcaption>
@@ -85,6 +93,24 @@
   </div>
 </section>
 
+<script>
+// The hero's tabs: one clip at a time; the hidden one pauses.
+(function () {
+  var tabs = document.querySelectorAll(".show-tabs button");
+  var parts = document.querySelectorAll(".shot-frame [data-shot]");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var shot = tab.getAttribute("data-shot");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      parts.forEach(function (part) {
+        part.hidden = part.getAttribute("data-shot") !== shot;
+        var clip = part.querySelector("video");
+        if (clip) { if (part.hidden) clip.pause(); else clip.play().catch(function () {}); }
+      });
+    });
+  });
+})();
+</script>
 <script>
 // The hero's clips start muted; turning one's sound on mutes the other.
 (function () {
