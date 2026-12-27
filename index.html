@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
 <meta property="og:url" content="https://get-piccolo.app/">
 <link rel="stylesheet" href="assets/v1/site.css?v=3">
-<link rel="stylesheet" href="css/home.css?v=11">
+<link rel="stylesheet" href="css/home.css?v=12">
 </head>
 <body data-site="home">
 
@@ -85,14 +85,16 @@
         <div class="shot wide try" data-shot="try" hidden><iframe title="Tobu Tobu Girl in piccolo" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe></div>
         <figcaption data-shot="1">piccolo playing a game</figcaption>
         <figcaption data-shot="2" hidden>rewind, fast forward and fork the timeline at any point</figcaption>
-        <div class="try-qr" hidden><span></span><p>Scan this with your phone to play along.</p></div>
         <figcaption data-shot="try" hidden>Tobu Tobu Girl by <a href="https://tangramgames.itch.io/tobutobugirl">Tangram Games</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, in piccolo with SameBoy</figcaption>
       </figure>
       </div>
       <figure class="show-phone">
         <div class="shot tall" data-shot="1"><video src="https://tube.get-piccolo.app/v/NNKboRGCDPLVj9SPXjgYpE.mp4" poster="https://tube.get-piccolo.app/t/NNKboRGCDPLVj9SPXjgYpE" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on a phone, playing a game"></video></div>
         <div class="shot tall" data-shot="2" hidden><video src="https://tube.get-piccolo.app/v/gbr6qeSeXVTtVZhgFZ8cKV.mp4" poster="https://tube.get-piccolo.app/t/gbr6qeSeXVTtVZhgFZ8cKV" controls muted loop playsinline preload="none" aria-label="The GAME DVR in piccolo on a phone"></video></div>
-        <div class="shot tall try" data-shot="try" hidden><iframe title="piccoletto, joined to that piccolo as its gamepad" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe></div>
+        <div class="shot tall try" data-shot="try" hidden>
+          <div class="try-pad"><span class="try-code"></span><p>Getting a link ready.</p><button type="button" class="btn primary" disabled>Try it here</button></div>
+          <iframe title="piccoletto, joined to that piccolo as its gamepad" allow="fullscreen; gamepad; cross-origin-isolated; autoplay" hidden></iframe>
+        </div>
       </figure>
     </div>
   </div>
@@ -100,28 +102,21 @@
 
 <script>
 // The hero's tabs: each shows its desktop and phone clips; the hidden ones pause.
-// Try now shows piccolo itself in the big screen's place and, on a wide
-// screen, piccoletto in the phone's, joined to it as a guest: piccolo
-// (?invite) makes a two-player guest link and hands it over by postMessage,
-// with its QR for a phone to join as the other player.
-// Only the frame last clicked has sound.
+// Try now shows piccolo itself in the big screen's place. On a wide screen
+// piccolo (?invite) makes a two-player guest link and hands it over by
+// postMessage: the phone's place shows its QR, for a phone to join as a
+// player, and TRY IT HERE opens piccoletto there, joined to it as a guest.
+// Both start as new and keep nothing (?volatile). Only the frame last
+// clicked has sound.
 (function () {
   var tabs = document.querySelectorAll(".show-tabs button");
   var parts = document.querySelectorAll(".showcase .shot[data-shot], .showcase figcaption[data-shot]");
   var desk = document.querySelector(".shot-frame .try iframe");
   var phone = document.querySelector(".show-phone .try iframe");
-  var qr = document.querySelector(".shot-frame .try-qr");
+  var pad = document.querySelector(".show-phone .try-pad");
+  var code = pad.querySelector(".try-code"), note = pad.querySelector("p"), here = pad.querySelector("button");
   var narrow = window.matchMedia("(max-width: 760px)");
-  var showcase = document.querySelector(".showcase"), side = document.querySelector(".show-phone");
-  // In Try now the phone lines up with the big screen itself (the QR beside
-  // the credit line makes the left column taller than with the clips).
-  function line_up() {
-    side.style.marginTop = "";
-    if (!showcase.classList.contains("trying") || narrow.matches) return;
-    var screen = desk.parentNode.getBoundingClientRect(), box = showcase.getBoundingClientRect();
-    side.style.marginTop = Math.max(0, screen.top - box.top + (screen.height - side.offsetHeight) / 2) + "px";
-  }
-  window.addEventListener("resize", line_up);
+  var joined = "";       // piccoletto's address with the link, once piccolo made it
   var heard = desk;      // the frame with sound
   var timer = 0;
 
@@ -150,10 +145,8 @@
     rows.forEach(function (row, y) {
       for (var x = 0; x < row.length; x++) if (row[x] === "1") path += "M" + (x + quiet) + " " + (y + quiet) + "h1v1h-1z";
     });
-    qr.firstChild.innerHTML = '<svg viewBox="0 0 ' + side + ' ' + side + '" role="img" aria-label="QR code of the guest link" shape-rendering="crispEdges">' +
+    code.innerHTML = '<svg viewBox="0 0 ' + side + ' ' + side + '" role="img" aria-label="QR code of the guest link" shape-rendering="crispEdges">' +
       '<rect width="' + side + '" height="' + side + '" fill="#fff"/><path d="' + path + '" fill="#000"/></svg>';
-    qr.hidden = false;
-    line_up();
   }
   // piccolo's link (https://<beacon>/join/<room>#<token>) as piccoletto's own (#join=<room>.<token>).
   window.addEventListener("message", function (event) {
@@ -161,21 +154,30 @@
     if (event.origin !== location.origin || event.source !== desk.contentWindow || typeof link !== "string") return;
     var found = /^https:\/\/beacon\.get-piccolo\.app\/join\/([^\/#?]+)\/?#([^&?#]+)$/.exec(link);
     if (found === null) { console.log("Try now: piccolo's link isn't one piccoletto takes here"); return; }
-    if (!desk.getAttribute("src") || phone.getAttribute("src")) return;
-    phone.src = "play/piccoletto/?try=1#join=" + found[1] + "." + found[2];
+    if (!desk.getAttribute("src") || joined !== "") return;
+    joined = "play/piccoletto/?try=1&volatile=1#join=" + found[1] + "." + found[2];
     if (typeof event.data.qr === "string" && /^[01]+(\/[01]+)*$/.test(event.data.qr)) draw_qr(event.data.qr);
+    note.textContent = "Scan this with your phone to play along, or try piccoletto here.";
+    here.disabled = false;
+  });
+  here.addEventListener("click", function () {
+    if (joined === "") return;
+    pad.hidden = true;
+    phone.hidden = false;
+    phone.src = joined;
   });
   function start(on) {
     if (!on) {
       desk.removeAttribute("src"); phone.removeAttribute("src");
-      qr.hidden = true; qr.firstChild.textContent = "";
+      phone.hidden = true; pad.hidden = false; joined = "";
+      code.textContent = ""; note.textContent = "Getting a link ready."; here.disabled = true;
       desk.muted_here = phone.muted_here = false;
       clearInterval(timer); timer = 0;
       return;
     }
     if (desk.getAttribute("src")) return;
     heard = desk;
-    desk.src = "play/sameboy/?game=/games/tobutobugirl.gb" + (narrow.matches ? "" : "&invite=1");
+    desk.src = "play/sameboy/?game=/games/tobutobugirl.gb&volatile=1" + (narrow.matches ? "" : "&invite=1");
     if (!narrow.matches) timer = setInterval(follow_sound, 1000);
   }
   tabs.forEach(function (tab) {
@@ -189,7 +191,6 @@
         if (clip) { if (part.hidden) clip.pause(); else clip.play().catch(function () {}); }
       });
       start(shot === "try");
-      line_up();
     });
   });
 })();

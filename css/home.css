@@ -62,14 +62,15 @@ section { padding: 72px 0; }
 .shot.try { border-style: solid; background: #000; }
 .shot.try iframe { display: block; width: 100%; height: 100%; border: 0; }
 .shot.tall.try { background: #000; }
-/* The QR beside the credit line, under the big screen. */
-.showcase.trying { align-items: start; }
-.shot-frame::after { content: ""; display: table; clear: both; }
-.shot-frame .try-qr { float: right; display: flex; align-items: center; gap: 12px; margin: 12px 0 0 16px; }
-.shot-frame .try-qr[hidden] { display: none; }
-.shot-frame .try-qr span { display: block; width: 96px; }
-.shot-frame .try-qr svg { display: block; width: 100%; height: auto; }
-.shot-frame .try-qr p { margin: 0; width: 150px; color: var(--muted); font-size: 14px; }
+/* Try now's phone: the link's QR and TRY IT HERE, then piccoletto in its place. */
+.try-pad { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  height: 100%; padding: 16px; color: #AEBBD4; font-size: 13px; line-height: 1.5; }
+.try-pad[hidden], .shot.try iframe[hidden] { display: none; }
+.try-pad .try-code { display: block; width: 140px; }
+.try-pad .try-code:empty { display: none; }
+.try-pad .try-code svg { display: block; width: 100%; height: auto; }
+.try-pad p { margin: 0; }
+.try-pad .btn[disabled] { opacity: 0.5; cursor: default; transform: none; }
 @media (max-width: 760px) {
   .shot.try { aspect-ratio: auto; height: 80vh; }
   .showcase.trying .show-phone { display: none; }
