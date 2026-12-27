@@ -58,12 +58,11 @@ section { padding: 72px 0; }
 .shot:has(video), .shot:has(img) { border-style: solid; }
 .showcase.single { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
 
-/* Play now: piccolo in a frame, where the clips were. */
-.play-frame { max-width: 1100px; margin: 0 auto; }
-.play-frame[hidden], .showcase[hidden] { display: none; }
-.play-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 80vh; border: 2px solid var(--edge); background: #000; }
-.play-credit { color: var(--muted); font-size: 14px; margin-top: 12px; }
-.play-credit button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; margin-left: 8px; cursor: pointer; text-decoration: underline; }
-@media (max-width: 700px) {
-  .play-frame iframe { aspect-ratio: auto; height: 80vh; }
+/* Try now: piccolo in a frame, in the big screen's place; no phone clip beside it. */
+.shot.try { border-style: solid; background: #000; }
+.shot.try iframe { display: block; width: 100%; height: 100%; border: 0; }
+.showcase.trying .show-phone { visibility: hidden; }
+@media (max-width: 760px) {
+  .shot.try { aspect-ratio: auto; height: 80vh; }
+  .showcase.trying .show-phone { display: none; }
 }

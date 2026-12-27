@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
 <meta property="og:url" content="https://get-piccolo.app/">
 <link rel="stylesheet" href="assets/v1/site.css?v=3">
-<link rel="stylesheet" href="css/home.css?v=7">
+<link rel="stylesheet" href="css/home.css?v=8">
 </head>
 <body data-site="home">
 
@@ -70,24 +70,22 @@
       controls that do what you want and a classic emulator look.</p>
     <div class="actions">
       <a class="btn primary" href="#get">Coming soon</a>
-      <button class="btn" type="button" id="play-now">Play now</button>
       <a class="btn" href="play/">Play in the browser</a>
-    </div>
-    <div class="play-frame" id="play-frame" hidden>
-      <iframe title="Tobu Tobu Girl in piccolo" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe>
-      <p class="play-credit">Tobu Tobu Girl by <a href="https://tangramgames.itch.io/tobutobugirl">Tangram Games</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, running in piccolo with SameBoy. <button type="button" id="play-close">Back to the clips</button></p>
     </div>
     <div class="showcase">
       <div class="show-desk">
         <div class="show-tabs" role="tablist" aria-label="A few features">
           <button role="tab" aria-selected="true" data-shot="1">Play</button>
           <button role="tab" aria-selected="false" data-shot="2">Game DVR</button>
+          <button role="tab" aria-selected="false" data-shot="try">Try now</button>
         </div>
       <figure class="shot-frame">
         <div class="shot wide" data-shot="1"><video src="https://tube.get-piccolo.app/v/V6A5o2T6oiZpKWhPgz6qii.mp4" poster="https://tube.get-piccolo.app/t/V6A5o2T6oiZpKWhPgz6qii" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on the desktop, playing a game"></video></div>
         <div class="shot wide" data-shot="2" hidden><video src="https://tube.get-piccolo.app/v/cmaYPgZozEhNmNreu2LHvM.mp4" poster="https://tube.get-piccolo.app/t/cmaYPgZozEhNmNreu2LHvM" controls muted loop playsinline preload="none" aria-label="The GAME DVR in piccolo on the desktop"></video></div>
+        <div class="shot wide try" data-shot="try" hidden><iframe title="Tobu Tobu Girl in piccolo" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe></div>
         <figcaption data-shot="1">piccolo playing a game</figcaption>
         <figcaption data-shot="2" hidden>rewind, fast forward and fork the timeline at any point</figcaption>
+        <figcaption data-shot="try" hidden>Tobu Tobu Girl by <a href="https://tangramgames.itch.io/tobutobugirl">Tangram Games</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, in piccolo with SameBoy</figcaption>
       </figure>
       </div>
       <figure class="show-phone">
@@ -99,30 +97,8 @@
 </section>
 
 <script>
-// Play now: piccolo from /play/ in a frame, with the demo game. The frame
-// loads on the first click; the clips pause while it's up.
-(function () {
-  var open = document.getElementById("play-now");
-  var frame = document.getElementById("play-frame");
-  var showcase = document.querySelector(".showcase");
-  var iframe = frame.querySelector("iframe");
-  open.addEventListener("click", function () {
-    if (!iframe.src) iframe.src = "play/sameboy/?game=/games/tobutobugirl.gb";
-    document.querySelectorAll(".showcase video").forEach(function (clip) { clip.pause(); });
-    showcase.hidden = true;
-    frame.hidden = false;
-    frame.scrollIntoView({ behavior: "smooth", block: "center" });
-    iframe.focus();
-  });
-  document.getElementById("play-close").addEventListener("click", function () {
-    frame.hidden = true;
-    showcase.hidden = false;
-    iframe.removeAttribute("src");
-  });
-})();
-</script>
-<script>
 // The hero's tabs: each shows its desktop and phone clips; the hidden ones pause.
+// Try now shows piccolo itself, in the big screen's place.
 (function () {
   var tabs = document.querySelectorAll(".show-tabs button");
   var parts = document.querySelectorAll(".showcase .shot[data-shot], .showcase figcaption[data-shot]");
@@ -130,10 +106,18 @@
     tab.addEventListener("click", function () {
       var shot = tab.getAttribute("data-shot");
       tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      document.querySelector(".showcase").classList.toggle("trying", shot === "try");
       parts.forEach(function (part) {
         part.hidden = part.getAttribute("data-shot") !== shot;
         var clip = part.querySelector("video");
         if (clip) { if (part.hidden) clip.pause(); else clip.play().catch(function () {}); }
+        // Try now: piccolo from /play/ with the demo game, loaded when shown
+        // and stopped when left.
+        var frame = part.querySelector("iframe");
+        if (frame) {
+          if (part.hidden) frame.removeAttribute("src");
+          else if (!frame.getAttribute("src")) frame.src = "play/sameboy/?game=/games/tobutobugirl.gb";
+        }
       });
     });
   });
