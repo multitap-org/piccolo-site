@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
 <meta property="og:url" content="https://get-piccolo.app/">
 <link rel="stylesheet" href="assets/v1/site.css?v=3">
-<link rel="stylesheet" href="css/home.css?v=2">
+<link rel="stylesheet" href="css/home.css?v=4">
 </head>
 <body data-site="home">
 
@@ -66,73 +66,86 @@
       <img class="logo" src="img/piccolo-logo-dark.svg" width="639" height="161" alt="piccolo">
     </picture>
     <p class="tagline">A small libretro frontend for <strong>playing games</strong>.</p>
-    <p class="lede">No library to build, no playlists to scan. Pick a core, pick a game, play.
-      piccolo puts its effort where you notice it: smooth timing, sharp pixels,
-      controls that do what you want, and a classic emulator look.</p>
+    <p class="lede">Pick a core, pick a game and play, with smooth timing, sharp pixels,
+      controls that do what you want and a classic emulator look.</p>
     <div class="actions">
-      <a class="btn primary" href="#get">Coming in December</a>
+      <a class="btn primary" href="#get">Coming soon</a>
       <a class="btn" href="play/">Play in the browser</a>
-      <a class="btn" href="https://github.com/multitap-org/piccolo">Source on GitHub</a>
+    </div>
+    <div class="showcase single">
+      <figure class="shot-frame">
+        <div class="shot wide"><video src="https://tube.get-piccolo.app/v/V6A5o2T6oiZpKWhPgz6qii.mp4" poster="https://tube.get-piccolo.app/t/V6A5o2T6oiZpKWhPgz6qii" autoplay muted loop playsinline preload="metadata" aria-label="piccolo on the desktop, playing a game"></video></div>
+        <figcaption>Pick a core, pick a game and play, on Vulkan or OpenGL.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <section id="features" class="band">
   <div class="wrap">
-    <h2>What it does</h2>
+    <h2>Features</h2>
     <div class="grid">
       <article class="card">
-        <h3>LOAD GAME</h3>
-        <p>Choose a core first, then a file. The list shows only what that core can load, asked
-          from the core itself. Games inside zip and 7z archives work too, and RECENT keeps your
-          last games one click away.</p>
-      </article>
-      <article class="card">
         <h3>Timing that feels right</h3>
-        <p>Vsync or exact timing, frame delay with an automatic search per game, run-ahead,
-          low latency presentation and dynamic rate control so sound never crackles.</p>
+        <p>Frame delay and audio latency are optimized automatically for each game. Low latency
+          presentation and dynamic rate control keep the picture smooth and the sound clean.</p>
       </article>
       <article class="card">
         <h3>Sharp pixels</h3>
-        <p>Aspect ratio, integer or automatic scaling, filters and overscan crop, with a live
-          preview in IMAGE SETTINGS. Picture controls, and a short list of shaders we picked,
-          run through librashader.</p>
+        <p>By default the picture keeps the game's aspect ratio and scales so every pixel stays
+          even and sharp. To change the look, pick a shader in the QUICK MENU from a short list
+          of CRT, LCD and scaler presets, or load your own slang presets.</p>
       </article>
       <article class="card">
         <h3>Savestates</h3>
-        <p>Nine slots per game with thumbnails and dates in the QUICK MENU. Save RAM and states
-          are kept for you.</p>
+        <p>Nine slots per game with snapshots, a quick slot, and undo for the last save or load.
+          Resume a game automatically where you left it.</p>
+      </article>
+      <article class="card">
+        <h3>Rewind, fast forward and DVR</h3>
+        <p>Hold a key to rewind, fast forward or play in slow motion. The GAME DVR shows the
+          recent past as a strip of snapshots, so you can watch a replay and split into a new
+          timeline at any moment.</p>
       </article>
       <article class="card">
         <h3>Your controls</h3>
-        <p>One controller per port, remaps per core with per-game copies, turbo, combos, macros
-          you record, mouse and lightgun, and a MAP CONTROLLER wizard for unknown pads.</p>
+        <p>Remap every button for a core or for one game, with layers, combos, macros and
+          turbo. Several controllers can share a port, mouse and lightgun work, and
+          MAP CONTROLLER sets up an unknown pad.</p>
       </article>
       <article class="card">
-        <h3>Settings in layers</h3>
-        <p>Every setting is global, and many can be set for one core or one game. Core options
-          can be kept per core, per folder or per game.</p>
+        <h3>Layered settings</h3>
+        <p>Many settings can be changed for one core, one folder or one game on top of the global
+          value. Core options can be kept per core, per folder or per game too.</p>
       </article>
       <article class="card">
-        <h3>Cores in one place</h3>
-        <p>TOOLS &gt; CORES downloads and updates libretro cores, with signed downloads. Cores
-          under non-free licenses stay hidden until you ask for them.</p>
+        <h3>Use a phone as a controller</h3>
+        <p>Pair a phone and use it as a controller or as a streaming device. You can even
+          stream over the internet. The connection is encrypted and nothing is logged.</p>
       </article>
       <article class="card">
-        <h3>Phones as controllers</h3>
-        <p>Pair a phone with a 6-digit code and choose what it may do: be a gamepad, play the
-          game streamed to it, or browse your games and load them. Encrypted, on your
-          own network.</p>
+        <h3>Play in the browser</h3>
+        <p>piccolo also runs in a web browser, with nothing to install.
+          <a href="play/">Try it now</a> with the games you own.</p>
+      </article>
+      <article class="card">
+        <h3>Link cable</h3>
+        <p>Run two to four consoles side by side and connect them with a link cable, to trade or
+          play against each other, with the same game or a different one.</p>
+      </article>
+      <article class="card">
+        <h3>Overlay editor</h3>
+        <p>Move and resize every button of the touch controls, and add buttons, hotkeys, menus,
+          macros and combos as you see fit.</p>
       </article>
       <article class="card">
         <h3>A retro-style UI</h3>
-        <p>A menu bar, windows and a 5&times;5 pixel font drawn for piccolo. Themes: BLUE,
-          PURPLE, ZSNES and BLACK, or your own.</p>
+        <p>A menu bar, windows and a 5&times;5 pixel font drawn for piccolo, with many color
+          themes to pick from, or your own.</p>
       </article>
       <article class="card">
         <h3>Small and fast</h3>
-        <p>Native code on Vulkan, tested on a low-end ARM board. Linux, Windows, Android and
-          Android TV. English and Spanish.</p>
+        <p>Native code on Vulkan and OpenGL, tested on a low-end ARM board. Linux, Windows, Android and Android TV.</p>
       </article>
     </div>
   </div>
@@ -146,19 +159,29 @@
         <source srcset="img/piccoletto-logo-light.svg" media="(prefers-color-scheme: light)">
         <img class="logo-small" src="img/piccoletto-logo-dark.svg" width="816" height="161" alt="piccoletto">
       </picture>
-      <p class="tagline-small">piccolo's companion app, for Android first.</p>
+      <p class="tagline-small">piccolo's companion app.</p>
       <p>piccoletto pairs with a piccolo on your network and does what that piccolo lets it.
         It never runs games itself: the game always runs on piccolo.</p>
       <div class="modes">
         <article class="card">
-          <h3>GAMEPAD</h3>
-          <p>Your phone becomes a controller on any of piccolo's ports, with buttons you can
-            move. A gamepad connected to the phone works too.</p>
+          <h3>REMOTE GAMEPAD</h3>
+          <p>Your phone becomes a controller on any of piccolo's ports, with an on-screen
+            gamepad that you can customize. A gamepad connected to the phone works too.</p>
+        </article>
+        <article class="card">
+          <h3>STREAM TO YOUR DEVICES</h3>
+          <p>The picture and sound stream to your phone, and you play with touch or
+            a gamepad.</p>
+        </article>
+        <article class="card">
+          <h3>SHADERS PER DEVICE</h3>
+          <p>Apply different shaders on different client devices, so each screen gets the look
+            that suits it.</p>
         </article>
         <article class="card">
           <h3>REMOTE PLAY</h3>
-          <p>piccolo streams the picture and the sound to the phone, which plays it with
-            touch or a gamepad, and with piccolo's shaders.</p>
+          <p>Invite friends with a link, with no setup required. They open it in piccoletto and join your game as
+            players or spectators, while the game runs on your piccolo.</p>
         </article>
         <article class="card">
           <h3>DEVICES</h3>
@@ -166,11 +189,6 @@
             from the couch.</p>
         </article>
       </div>
-      <p class="note">Away from home, piccoletto finds your piccolo through the
-        <a href="https://beacon.get-piccolo.app/status/#about">beacon</a>, a small server that only
-        introduces your two already paired devices: the game, picture, sound and controls go
-        directly between them, encrypted, and the beacon keeps no record of who you are.</p>
-      <p class="note">Ships alongside piccolo, for Android phones and Android TV.</p>
     </div>
   </div>
 </section>
@@ -178,9 +196,12 @@
 <section id="get" class="band">
   <div class="wrap">
     <h2>Get it</h2>
-    <p>The first release is planned for early December: piccolo for Linux (Flatpak), Windows and
-      Android, and piccoletto for Android. Until then you can build piccolo from source; you'll
-      need CMake, Ninja, a C++20 compiler and the Vulkan SDK.</p>
+    <p>The first release is coming soon, with piccolo and piccoletto for Linux (Flatpak), Windows
+      and Android. Until then you can try the
+      <a href="https://releases.get-piccolo.app/piccolo/dev/">dev builds</a>, which are built from
+      every commit to the dev branch.</p>
+    <p>You can also build piccolo from source. You'll need CMake, Ninja, a C++20 compiler and the
+      Vulkan SDK.</p>
 <pre><code>git clone --recursive https://github.com/multitap-org/piccolo.git
 cd piccolo
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

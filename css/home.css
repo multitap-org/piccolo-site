@@ -11,6 +11,30 @@ section { padding: 72px 0; }
 .lede { max-width: 640px; margin: 0 auto; color: var(--muted); }
 .actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
 
+/* The hero's showcase: a big screen with a few features' tabs, and a phone. */
+.showcase { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: end;
+  margin-top: 56px; text-align: left; }
+.show-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.show-tabs button { font: 600 15px/1 var(--font-heading); color: var(--muted); background: transparent;
+  border: 2px solid var(--edge); padding: 9px 14px; cursor: pointer; }
+.show-tabs button:hover { color: var(--text); }
+.show-tabs button[aria-selected="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.showcase figure { margin: 0; }
+.showcase figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.shot { display: flex; align-items: center; justify-content: center; background: var(--code-bg);
+  border: 2px dashed var(--edge); box-shadow: 6px 6px 0 var(--shadow); color: #AEBBD4;
+  text-align: center; font-size: 13px; line-height: 1.6; }
+.shot[hidden], .showcase figcaption[hidden] { display: none; }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot.wide { aspect-ratio: 16 / 9; }
+.shot.tall { aspect-ratio: 1080 / 2340; border-radius: 22px; }
+
+@media (max-width: 760px) {
+  .showcase { grid-template-columns: 1fr; justify-items: center; }
+  .show-desk { width: 100%; }
+  .show-phone { width: 180px; }
+}
+
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
 
 .logo-small { width: min(420px, 100%); height: auto; margin-bottom: 16px; }
@@ -29,3 +53,7 @@ section { padding: 72px 0; }
   .hero { padding: 56px 0; }
   .tagline { font-size: 20px; }
 }
+
+/* A filled shot loses the placeholder's dashes; one shot alone gets the full width. */
+.shot:has(video), .shot:has(img) { border-style: solid; }
+.showcase.single { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
