@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
 <meta property="og:url" content="https://get-piccolo.app/">
 <link rel="stylesheet" href="assets/v1/site.css?v=3">
-<link rel="stylesheet" href="css/home.css?v=10">
+<link rel="stylesheet" href="css/home.css?v=11">
 </head>
 <body data-site="home">
 
@@ -85,6 +85,7 @@
         <div class="shot wide try" data-shot="try" hidden><iframe title="Tobu Tobu Girl in piccolo" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe></div>
         <figcaption data-shot="1">piccolo playing a game</figcaption>
         <figcaption data-shot="2" hidden>rewind, fast forward and fork the timeline at any point</figcaption>
+        <div class="try-qr" hidden><span></span><p>Scan this with your phone to play along.</p></div>
         <figcaption data-shot="try" hidden>Tobu Tobu Girl by <a href="https://tangramgames.itch.io/tobutobugirl">Tangram Games</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, in piccolo with SameBoy</figcaption>
       </figure>
       </div>
@@ -92,7 +93,6 @@
         <div class="shot tall" data-shot="1"><video src="https://tube.get-piccolo.app/v/NNKboRGCDPLVj9SPXjgYpE.mp4" poster="https://tube.get-piccolo.app/t/NNKboRGCDPLVj9SPXjgYpE" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on a phone, playing a game"></video></div>
         <div class="shot tall" data-shot="2" hidden><video src="https://tube.get-piccolo.app/v/gbr6qeSeXVTtVZhgFZ8cKV.mp4" poster="https://tube.get-piccolo.app/t/gbr6qeSeXVTtVZhgFZ8cKV" controls muted loop playsinline preload="none" aria-label="The GAME DVR in piccolo on a phone"></video></div>
         <div class="shot tall try" data-shot="try" hidden><iframe title="piccoletto, joined to that piccolo as its gamepad" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe></div>
-        <figcaption class="try-qr" hidden><span></span>Scan this with your phone to play along.</figcaption>
       </figure>
     </div>
   </div>
@@ -110,8 +110,18 @@
   var parts = document.querySelectorAll(".showcase .shot[data-shot], .showcase figcaption[data-shot]");
   var desk = document.querySelector(".shot-frame .try iframe");
   var phone = document.querySelector(".show-phone .try iframe");
-  var qr = document.querySelector(".show-phone .try-qr");
+  var qr = document.querySelector(".shot-frame .try-qr");
   var narrow = window.matchMedia("(max-width: 760px)");
+  var showcase = document.querySelector(".showcase"), side = document.querySelector(".show-phone");
+  // In Try now the phone lines up with the big screen itself (the QR beside
+  // the credit line makes the left column taller than with the clips).
+  function line_up() {
+    side.style.marginTop = "";
+    if (!showcase.classList.contains("trying") || narrow.matches) return;
+    var screen = desk.parentNode.getBoundingClientRect(), box = showcase.getBoundingClientRect();
+    side.style.marginTop = Math.max(0, screen.top - box.top + (screen.height - side.offsetHeight) / 2) + "px";
+  }
+  window.addEventListener("resize", line_up);
   var heard = desk;      // the frame with sound
   var timer = 0;
 
@@ -143,6 +153,7 @@
     qr.firstChild.innerHTML = '<svg viewBox="0 0 ' + side + ' ' + side + '" role="img" aria-label="QR code of the guest link" shape-rendering="crispEdges">' +
       '<rect width="' + side + '" height="' + side + '" fill="#fff"/><path d="' + path + '" fill="#000"/></svg>';
     qr.hidden = false;
+    line_up();
   }
   // piccolo's link (https://<beacon>/join/<room>#<token>) as piccoletto's own (#join=<room>.<token>).
   window.addEventListener("message", function (event) {
@@ -178,6 +189,7 @@
         if (clip) { if (part.hidden) clip.pause(); else clip.play().catch(function () {}); }
       });
       start(shot === "try");
+      line_up();
     });
   });
 })();

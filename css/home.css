@@ -62,9 +62,14 @@ section { padding: 72px 0; }
 .shot.try { border-style: solid; background: #000; }
 .shot.try iframe { display: block; width: 100%; height: 100%; border: 0; }
 .shot.tall.try { background: #000; }
-.show-phone .try-qr { margin-top: 12px; text-align: center; }
-.show-phone .try-qr span { display: block; width: 132px; margin: 0 auto 6px; }
-.show-phone .try-qr svg { display: block; width: 100%; height: auto; }
+/* The QR beside the credit line, under the big screen. */
+.showcase.trying { align-items: start; }
+.shot-frame::after { content: ""; display: table; clear: both; }
+.shot-frame .try-qr { float: right; display: flex; align-items: center; gap: 12px; margin: 12px 0 0 16px; }
+.shot-frame .try-qr[hidden] { display: none; }
+.shot-frame .try-qr span { display: block; width: 96px; }
+.shot-frame .try-qr svg { display: block; width: 100%; height: auto; }
+.shot-frame .try-qr p { margin: 0; width: 150px; color: var(--muted); font-size: 14px; }
 @media (max-width: 760px) {
   .shot.try { aspect-ratio: auto; height: 80vh; }
   .showcase.trying .show-phone { display: none; }
