@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
 <meta property="og:url" content="https://get-piccolo.app/">
 <link rel="stylesheet" href="assets/v1/site.css?v=3">
-<link rel="stylesheet" href="css/home.css?v=8">
+<link rel="stylesheet" href="css/home.css?v=10">
 </head>
 <body data-site="home">
 
@@ -91,6 +91,8 @@
       <figure class="show-phone">
         <div class="shot tall" data-shot="1"><video src="https://tube.get-piccolo.app/v/NNKboRGCDPLVj9SPXjgYpE.mp4" poster="https://tube.get-piccolo.app/t/NNKboRGCDPLVj9SPXjgYpE" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on a phone, playing a game"></video></div>
         <div class="shot tall" data-shot="2" hidden><video src="https://tube.get-piccolo.app/v/gbr6qeSeXVTtVZhgFZ8cKV.mp4" poster="https://tube.get-piccolo.app/t/gbr6qeSeXVTtVZhgFZ8cKV" controls muted loop playsinline preload="none" aria-label="The GAME DVR in piccolo on a phone"></video></div>
+        <div class="shot tall try" data-shot="try" hidden><iframe title="piccoletto, joined to that piccolo as its gamepad" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe></div>
+        <figcaption class="try-qr" hidden><span></span>Scan this with your phone to play along.</figcaption>
       </figure>
     </div>
   </div>
@@ -98,10 +100,73 @@
 
 <script>
 // The hero's tabs: each shows its desktop and phone clips; the hidden ones pause.
-// Try now shows piccolo itself, in the big screen's place.
+// Try now shows piccolo itself in the big screen's place and, on a wide
+// screen, piccoletto in the phone's, joined to it as a guest: piccolo
+// (?invite) makes a two-player guest link and hands it over by postMessage,
+// with its QR for a phone to join as the other player.
+// Only the frame last clicked has sound.
 (function () {
   var tabs = document.querySelectorAll(".show-tabs button");
   var parts = document.querySelectorAll(".showcase .shot[data-shot], .showcase figcaption[data-shot]");
+  var desk = document.querySelector(".shot-frame .try iframe");
+  var phone = document.querySelector(".show-phone .try iframe");
+  var qr = document.querySelector(".show-phone .try-qr");
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var heard = desk;      // the frame with sound
+  var timer = 0;
+
+  function sound(frame) {
+    try { return frame.contentWindow.Module.SDL3.audioContext || null; } catch (e) { return null; }
+  }
+  // Every second while trying: the other frame's sound is suspended, the
+  // heard one's back if it was suspended here (a browser lets it play only
+  // after a click in it anyway).
+  function follow_sound() {
+    [desk, phone].forEach(function (frame) {
+      var context = frame.getAttribute("src") ? sound(frame) : null;
+      if (context === null) return;
+      if (frame !== heard && context.state === "running") { context.suspend(); frame.muted_here = true; }
+      if (frame === heard && context.state === "suspended" && frame.muted_here) { context.resume(); frame.muted_here = false; }
+    });
+  }
+  window.addEventListener("blur", function () {
+    setTimeout(function () {
+      if (document.activeElement === desk || document.activeElement === phone) { heard = document.activeElement; follow_sound(); }
+    }, 0);
+  });
+  // The link's QR from piccolo ("0101/1100/...": dark modules, rows by /), with its quiet zone.
+  function draw_qr(text) {
+    var rows = text.split("/"), size = rows.length, quiet = 4, side = size + 2 * quiet, path = "";
+    rows.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) if (row[x] === "1") path += "M" + (x + quiet) + " " + (y + quiet) + "h1v1h-1z";
+    });
+    qr.firstChild.innerHTML = '<svg viewBox="0 0 ' + side + ' ' + side + '" role="img" aria-label="QR code of the guest link" shape-rendering="crispEdges">' +
+      '<rect width="' + side + '" height="' + side + '" fill="#fff"/><path d="' + path + '" fill="#000"/></svg>';
+    qr.hidden = false;
+  }
+  // piccolo's link (https://<beacon>/join/<room>#<token>) as piccoletto's own (#join=<room>.<token>).
+  window.addEventListener("message", function (event) {
+    var link = event.data && event.data.piccolo_invite;
+    if (event.origin !== location.origin || event.source !== desk.contentWindow || typeof link !== "string") return;
+    var found = /^https:\/\/beacon\.get-piccolo\.app\/join\/([^\/#?]+)\/?#([^&?#]+)$/.exec(link);
+    if (found === null) { console.log("Try now: piccolo's link isn't one piccoletto takes here"); return; }
+    if (!desk.getAttribute("src") || phone.getAttribute("src")) return;
+    phone.src = "play/piccoletto/?try=1#join=" + found[1] + "." + found[2];
+    if (typeof event.data.qr === "string" && /^[01]+(\/[01]+)*$/.test(event.data.qr)) draw_qr(event.data.qr);
+  });
+  function start(on) {
+    if (!on) {
+      desk.removeAttribute("src"); phone.removeAttribute("src");
+      qr.hidden = true; qr.firstChild.textContent = "";
+      desk.muted_here = phone.muted_here = false;
+      clearInterval(timer); timer = 0;
+      return;
+    }
+    if (desk.getAttribute("src")) return;
+    heard = desk;
+    desk.src = "play/sameboy/?game=/games/tobutobugirl.gb" + (narrow.matches ? "" : "&invite=1");
+    if (!narrow.matches) timer = setInterval(follow_sound, 1000);
+  }
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var shot = tab.getAttribute("data-shot");
@@ -111,14 +176,8 @@
         part.hidden = part.getAttribute("data-shot") !== shot;
         var clip = part.querySelector("video");
         if (clip) { if (part.hidden) clip.pause(); else clip.play().catch(function () {}); }
-        // Try now: piccolo from /play/ with the demo game, loaded when shown
-        // and stopped when left.
-        var frame = part.querySelector("iframe");
-        if (frame) {
-          if (part.hidden) frame.removeAttribute("src");
-          else if (!frame.getAttribute("src")) frame.src = "play/sameboy/?game=/games/tobutobugirl.gb";
-        }
       });
+      start(shot === "try");
     });
   });
 })();
