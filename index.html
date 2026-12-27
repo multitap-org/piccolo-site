@@ -86,17 +86,18 @@
       </figure>
       </div>
       <figure class="show-phone">
-        <div class="shot tall"><video src="https://tube.get-piccolo.app/v/NNKboRGCDPLVj9SPXjgYpE.mp4" poster="https://tube.get-piccolo.app/t/NNKboRGCDPLVj9SPXjgYpE" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on a phone, playing a game"></video></div>
+        <div class="shot tall" data-shot="1"><video src="https://tube.get-piccolo.app/v/NNKboRGCDPLVj9SPXjgYpE.mp4" poster="https://tube.get-piccolo.app/t/NNKboRGCDPLVj9SPXjgYpE" controls autoplay muted loop playsinline preload="metadata" aria-label="piccolo on a phone, playing a game"></video></div>
+        <div class="shot tall" data-shot="2" hidden><video src="https://tube.get-piccolo.app/v/gbr6qeSeXVTtVZhgFZ8cKV.mp4" poster="https://tube.get-piccolo.app/t/gbr6qeSeXVTtVZhgFZ8cKV" controls muted loop playsinline preload="none" aria-label="The GAME DVR in piccolo on a phone"></video></div>
       </figure>
     </div>
   </div>
 </section>
 
 <script>
-// The hero's tabs: one clip at a time; the hidden one pauses.
+// The hero's tabs: each shows its desktop and phone clips; the hidden ones pause.
 (function () {
   var tabs = document.querySelectorAll(".show-tabs button");
-  var parts = document.querySelectorAll(".shot-frame [data-shot]");
+  var parts = document.querySelectorAll(".showcase .shot[data-shot], .showcase figcaption[data-shot]");
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var shot = tab.getAttribute("data-shot");
