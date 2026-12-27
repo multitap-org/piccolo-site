@@ -12,7 +12,7 @@ section { padding: 72px 0; }
 .actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
 
 /* The hero's showcase: a big screen with a few features' tabs, and a phone. */
-.showcase { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: end;
+.showcase { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; align-items: center;
   margin-top: 56px; text-align: left; }
 .show-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .show-tabs button { font: 600 15px/1 var(--font-heading); color: var(--muted); background: transparent;
@@ -57,3 +57,13 @@ section { padding: 72px 0; }
 /* A filled shot loses the placeholder's dashes; one shot alone gets the full width. */
 .shot:has(video), .shot:has(img) { border-style: solid; }
 .showcase.single { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
+
+/* Play now: piccolo in a frame, where the clips were. */
+.play-frame { max-width: 1100px; margin: 0 auto; }
+.play-frame[hidden], .showcase[hidden] { display: none; }
+.play-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 80vh; border: 2px solid var(--edge); background: #000; }
+.play-credit { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.play-credit button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; margin-left: 8px; cursor: pointer; text-decoration: underline; }
+@media (max-width: 700px) {
+  .play-frame iframe { aspect-ratio: auto; height: 80vh; }
+}

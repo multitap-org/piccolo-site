@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://get-piccolo.app/img/piccolo-logo-dark.png">
 <meta property="og:url" content="https://get-piccolo.app/">
 <link rel="stylesheet" href="assets/v1/site.css?v=3">
-<link rel="stylesheet" href="css/home.css?v=6">
+<link rel="stylesheet" href="css/home.css?v=7">
 </head>
 <body data-site="home">
 
@@ -70,7 +70,12 @@
       controls that do what you want and a classic emulator look.</p>
     <div class="actions">
       <a class="btn primary" href="#get">Coming soon</a>
+      <button class="btn" type="button" id="play-now">Play now</button>
       <a class="btn" href="play/">Play in the browser</a>
+    </div>
+    <div class="play-frame" id="play-frame" hidden>
+      <iframe title="Tobu Tobu Girl in piccolo" allow="fullscreen; gamepad; cross-origin-isolated; autoplay"></iframe>
+      <p class="play-credit">Tobu Tobu Girl by <a href="https://tangramgames.itch.io/tobutobugirl">Tangram Games</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, running in piccolo with SameBoy. <button type="button" id="play-close">Back to the clips</button></p>
     </div>
     <div class="showcase">
       <div class="show-desk">
@@ -93,6 +98,29 @@
   </div>
 </section>
 
+<script>
+// Play now: piccolo from /play/ in a frame, with the demo game. The frame
+// loads on the first click; the clips pause while it's up.
+(function () {
+  var open = document.getElementById("play-now");
+  var frame = document.getElementById("play-frame");
+  var showcase = document.querySelector(".showcase");
+  var iframe = frame.querySelector("iframe");
+  open.addEventListener("click", function () {
+    if (!iframe.src) iframe.src = "play/sameboy/?game=../../games/tobutobugirl.gb";
+    document.querySelectorAll(".showcase video").forEach(function (clip) { clip.pause(); });
+    showcase.hidden = true;
+    frame.hidden = false;
+    frame.scrollIntoView({ behavior: "smooth", block: "center" });
+    iframe.focus();
+  });
+  document.getElementById("play-close").addEventListener("click", function () {
+    frame.hidden = true;
+    showcase.hidden = false;
+    iframe.removeAttribute("src");
+  });
+})();
+</script>
 <script>
 // The hero's tabs: each shows its desktop and phone clips; the hidden ones pause.
 (function () {
